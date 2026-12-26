@@ -159,7 +159,7 @@
               Day 1 · 1/8 (五) 抵達採買
             </button>
             <button data-day="2" class="map-day-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-ice-100 whitespace-nowrap transition">
-              Day 2 · 1/9 (六) 大沼與湯之川
+              Day 2 · 1/9 (六) 大沼與冬花火
             </button>
             <button data-day="3" class="map-day-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-ice-100 whitespace-nowrap transition">
               Day 3 · 1/10 (日) 朝市元町夜景
@@ -700,14 +700,15 @@
       "2": {
         planKey: "d2",
         badge: "DAY 2 · 2027/1/9 (週六)",
-        title: "大沼冰釣公魚、修道院雪景、泡湯猴與百年湯倉神社",
+        title: "大沼冰釣公魚、修道院雪景、泡湯猴、湯倉神社與冬花火",
         stops: [
           { name: "Comfort Hotel 函館（出發）", time: "08:40", lat: 41.7728, lng: 140.7282, note: "步行 2 分鐘至 JR 函館站月台。" },
           { name: "大沼國定公園（冰釣公魚）", time: "09:30", lat: 41.9818, lng: 140.6708, note: "結冰湖面親手釣西太公魚現炸酥脆享用，買沼之家大沼糰子。" },
           { name: "特拉普派修道院", time: "13:00", lat: 41.7878, lng: 140.8286, note: "日本最古老女子修道院，紅磚哥德建築配雪景，吃市民之森霜淇淋。" },
           { name: "函館市熱帶植物園", time: "14:30", lat: 41.7745, lng: 140.7932, note: "冬季限定日本獼猴泡溫泉，搭配津輕海峽海景（16:30 閉園）。" },
-          { name: "湯倉神社 ＆ 湯之川免費足湯", time: "16:15", lat: 41.7803, lng: 140.7855, note: "釣烏賊造型神籤、泡免費足湯；週六 18:00 還可順看湯之川冬季煙火！" },
-          { name: "阿佐利本店／Comfort Hotel", time: "18:30", lat: 41.7588, lng: 140.7192, note: "返回市區享用百年老店阿佐利壽喜燒（需預約）或回站前休息。" }
+          { name: "湯倉神社 ＆ 湯之川免費足湯", time: "16:15", lat: 41.7803, lng: 140.7855, note: "釣烏賊造型神籤、泡免費足湯暖身，接著散步至海岸看 18:00 煙火。" },
+          { name: "はこだて冬花火・湯の川温泉", time: "18:00", lat: 41.7752, lng: 140.7885, tag: "🎆 1月週五六限定・18:00 施放", note: "於湯之川溫泉松倉川下游海岸施放約 10 分鐘（免費觀賞，視風況決定），在雪夜海風中欣賞冬季限定海上煙火。" },
+          { name: "阿佐利本店／Comfort Hotel", time: "19:00", lat: 41.7588, lng: 140.7192, note: "看完煙火返回市區享用百年老店阿佐利壽喜燒（建議預約 19:00 後時段）或回站前休息。" }
         ],
         legs: [
           {
@@ -766,26 +767,37 @@
                 mode: "walk", durationMin: 15, fareJpy: 0, fareNote: "免費步行",
                 boarding: "植物園沿湯之川溫泉街步行 10 分至湯倉神社 ➔ 再走 5 分至免費足湯",
                 detail: "湯倉神社開放至 17:30，必抽烏賊造型籤；免費足湯「湯巡り舞台」就在市電站旁（開放至 21:00）。",
-                warning: "泡免費足湯需自備小毛巾擦腳；週六 18:00 在湯之川海岸有冬季煙火可順道觀賞。"
+                warning: "泡免費足湯需自備小毛巾擦腳；泡完剛好接續前往海岸看 18:00 冬花火。"
               }
             ]
           },
           {
-            fromIdx: 4, toIdx: 5, distanceKm: 6.2, defaultMode: "train",
+            fromIdx: 4, toIdx: 5, distanceKm: 0.6, defaultMode: "walk",
             options: [
               {
-                mode: "train", durationMin: 38, fareJpy: 260, fareNote: "¥260／人（可刷西瓜卡）",
-                boarding: "湯之川溫泉站搭函館市電（2 系統往谷地頭）➔ 經五稜郭至寶來町站（阿佐利）",
-                detail: "足湯旁就是市電站牌，一班車直達寶來町吃阿佐利壽喜燒或回函館站前。",
-                warning: "阿佐利壽喜燒晚餐極熱門，務必提前預約。",
-                path: [[41.7803, 140.7855], [41.7905, 140.7518], [41.7738, 140.7265], [41.7635, 140.7175], [41.7588, 140.7192]]
+                mode: "walk", durationMin: 8, fareJpy: 0, fareNote: "免費步行",
+                boarding: "從湯之川免費足湯沿松倉川往海岸方向步行約 8 分鐘至煙火觀賞點",
+                detail: "18:00 準時施放約 10 分鐘，建議 17:45 前抵達松倉川下游海岸一帶卡位。",
+                warning: "海邊入夜氣溫極低且海風強，務必戴齊毛帽、圍巾與防風手套，身上貼暖暖包。"
+              }
+            ]
+          },
+          {
+            fromIdx: 5, toIdx: 6, distanceKm: 6.5, defaultMode: "train",
+            options: [
+              {
+                mode: "train", durationMin: 45, fareJpy: 260, fareNote: "¥260／人（可刷西瓜卡）",
+                boarding: "看完煙火步行 8 分回「湯之川溫泉」站搭函館市電（2 系統往谷地頭）➔ 寶來町站（阿佐利）",
+                detail: "一班市電直達寶來町吃阿佐利壽喜燒，或於「函館站前」下車回飯店。",
+                warning: "阿佐利壽喜燒晚餐極熱門，因 18:10 煙火才結束，建議預約 19:00 之後的用餐時段。",
+                path: [[41.7752, 140.7885], [41.7803, 140.7855], [41.7905, 140.7518], [41.7738, 140.7265], [41.7635, 140.7175], [41.7588, 140.7192]]
               },
               {
                 mode: "taxi", durationMin: 18, fareJpy: 2400, fareNote: "約 ¥2,200–2,600／車（兩人約 ¥1,200/人）",
-                boarding: "湯之川溫泉市電站旁排班計程車沿津輕海峽海濱道路直達寶來町",
-                detail: "看完 18:00 冬季煙火後若想快速進市區吃晚餐，計程車走海濱線可省去一半車程。",
-                warning: "煙火結束瞬間較多人叫車，可先泡個足湯避開人潮。",
-                path: [[41.7803, 140.7855], [41.7715, 140.7740], [41.7632, 140.7510], [41.7595, 140.7310], [41.7588, 140.7192]]
+                boarding: "從湯之川海岸／溫泉街用 GO App 叫計程車沿津輕海峽海濱道路直達寶來町",
+                detail: "看完 18:00 冬季煙火後想快速進市區吃晚餐，搭計程車走海濱線可省去一半以上車程。",
+                warning: "煙火結束瞬間較多人叫車，可稍等 5 分鐘或走到大馬路旁攔車。",
+                path: [[41.7752, 140.7885], [41.7715, 140.7740], [41.7632, 140.7510], [41.7595, 140.7310], [41.7588, 140.7192]]
               }
             ]
           }
@@ -800,7 +812,7 @@
           { name: "函館朝市（駅二市場）", time: "08:30", lat: 41.7706, lng: 140.7255, note: "親手釣透明活烏賊現切刺身，再吃海膽干貝海鮮丼。" },
           { name: "元町洋館＆教會群（舊函館區公會堂）", time: "11:30", lat: 41.7651, lng: 140.7088, note: "藍黃撞色公會堂、舊英國領事館、東正教會與天主教元町教會。" },
           { name: "船魂神社 ＆ 八幡坂坡道", time: "14:00", lat: 41.7634, lng: 140.7115, note: "北海道最古神社參拜，接著到直通海港的筆直雪白八幡坂拍照。" },
-          { name: "函館山空中纜車山頂展望台", time: "16:00", lat: 41.7592, lng: 140.7038, note: "16:20 日落前登頂卡位，欣賞雙海灣沙漏百萬夜景與尋找愛心燈飾。" },
+          { name: "函館山空中纜車山頂展望台", time: "16:00", lat: 41.7592, lng: 140.7038, tag: "💖 ハート伝説（尋找愛心燈飾）", note: "16:20 日落前登頂卡位，欣賞雙海灣沙漏百萬夜景！【ハート伝説】與伴侶一起在市街燈火中找出隱藏的「ハート（愛心）」字樣光點，傳說找到戀情就會長久幸福。" },
           { name: "海灣區 羊羊亭成吉思汗烤肉", time: "18:30", lat: 41.7662, lng: 140.7172, note: "大啖鮮嫩無腥味北海道生羔羊肉，餐後散步或搭市電回飯店。" }
         ],
         legs: [
@@ -878,11 +890,11 @@
       "4": {
         planKey: "d4",
         badge: "DAY 4 · 2027/1/11 (週一)",
-        title: "五稜郭星形雪堡、立待岬斷崖海景與摩周丸渡輪",
+        title: "五稜郭星形雪堡、立待岬斷崖海景（元町雪景寫真）與摩周丸",
         stops: [
           { name: "Comfort Hotel 函館", time: "09:05", lat: 41.7728, lng: 140.7282, note: "吃完免費早餐步行至函館站前市電站。" },
           { name: "五稜郭塔 ＆ 五稜郭公園", time: "09:30", lat: 41.7949, lng: 140.7541, note: "登塔俯瞰雪白星形要塞，中午吃味彩鹽拉麵本店（護臀墊備案採買）。" },
-          { name: "立待岬斷崖海景（或室內備案）", time: "13:30", lat: 41.7445, lng: 140.7225, note: "俯瞰津輕海峽壯闊白浪；若風雪大改走北方民族資料館。" },
+          { name: "立待岬斷崖海景（或元町・舊函館區公會堂周邊）", time: "13:30", lat: 41.7445, lng: 140.7225, tag: "📸 元町・舊函館區公會堂周邊 雪景寫真體驗", note: "俯瞰津輕海峽壯闊白浪。【雪景寫真體驗標註】若想拍特色紀念照或遇立待岬風雪過大，可安排至元町・舊函館區公會堂周邊（如函館和洋摩登衣裝館）體驗明治復古「女學生袴／書生服」雪景寫真（約 1–2 小時，館內外皆可拍攝）。" },
           { name: "青函連絡船紀念館 摩周丸", time: "15:30", lat: 41.7754, lng: 140.7235, note: "溫暖船艙參觀歷史駕駛室與通訊室（最後入館 16:00）。" },
           { name: "函太郎迴轉壽司 ➔ 飯店整理行李", time: "17:30", lat: 41.7668, lng: 140.7185, note: "大啖在地現流海鮮壽司，回飯店打包行李準備明早退房換宿。" }
         ],
@@ -1165,7 +1177,7 @@
       { id: "c2", text: "送出官網 La Vista 飯店 函館灣訂單（¥25,740 現地付款）" },
       { id: "c3", text: "手機下載 GO 與 Uber 計程車 App 並完成台灣信用卡綁定驗證" },
       { id: "c4", text: "準備實體 Suica / ICOCA 或將西瓜卡加入 Apple Pay 並儲值" },
-      { id: "c5", text: "預約 Day 2 晚餐百年壽喜燒「阿佐利 あさり 本店」" },
+      { id: "c5", text: "預約 Day 2 晚餐百年壽喜燒「阿佐利 あさり 本店」（建議預約 19:00 後，看完 18:00 湯之川冬花火再進市區）" },
       { id: "c6", text: "核對 2027/1 季「函館七飯滑雪公園」免費接駁巴士最新時刻表" },
       { id: "c7", text: "Day 1 晚上在 JR 函館站買好 Day 2 大沼公園來回指定席紙本票" },
       { id: "c8", text: "Day 1 站前買齊防水保暖手套與防滑鞋套（大沼冰釣與雪坡必備）" },
@@ -1556,6 +1568,7 @@
                 <span class="font-mono font-bold text-ice-700">${stop.time}</span>
               </div>
               <div class="font-bold text-sm text-harbor">${stop.name}</div>
+              ${stop.tag ? `<div class="inline-block px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">${stop.tag}</div>` : ""}
               <p class="text-slate-600 leading-relaxed">${stop.note}</p>
               <a href="${singleStopGmap}" target="_blank" rel="noopener"
                 class="inline-flex items-center gap-1 font-bold text-ice-600 hover:underline pt-1">
@@ -1623,6 +1636,7 @@
                   <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-crimson text-white text-[11px] font-mono mr-1">${leg.toIdx + 1}</span>
                   ${toStop.name}
                 </div>
+                ${toStop.tag ? `<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold mt-1">${toStop.tag}</div>` : ""}
               </div>
 
               <button type="button" data-leg-zoom="${legIdx}"
@@ -1733,9 +1747,10 @@
                 </div>
                 <div class="flex-1 bg-slate-50 rounded-2xl border border-slate-200/80 p-3.5">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                       <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-ice-700">${stop.time}</span>
                       <h4 class="font-bold text-sm sm:text-base text-harbor">${stop.name}</h4>
+                      ${stop.tag ? `<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">${stop.tag}</span>` : ""}
                     </div>
                     <a href="${gmapLink}" target="_blank" rel="noopener"
                       class="text-xs font-semibold text-ice-600 hover:underline flex items-center gap-1">
