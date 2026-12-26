@@ -202,8 +202,8 @@
               <div class="flex items-center gap-1.5">
                 <button id="toggleMapSourceBtn" type="button"
                   class="px-2.5 py-1 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/40 text-xs font-semibold text-sky-200 transition flex items-center gap-1"
-                  title="切換 CartoDB 清晰底圖 / 日本國土地理院 / Esri 街道圖 / 離線幾何地圖">
-                  <i class="fa-solid fa-layer-group"></i> <span id="mapSourceLabel">CartoDB 清晰底圖</span>
+                  title="切換 日本國土地理院(淡色) / 日本國土地理院(標準) / Esri街道圖 / 內建函館向量底圖">
+                  <i class="fa-solid fa-layer-group"></i> <span id="mapSourceLabel">日本國土地理院地圖</span>
                 </button>
                 <button id="fitBoundsBtn" type="button"
                   class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold text-white transition flex items-center gap-1">
@@ -569,7 +569,7 @@
         <span>HAKODATE WINTER 2027｜Patrick & Emily 六天五夜互動行程手冊</span>
       </div>
       <div>
-        匯率估算：1 JPY ≈ 0.205 TWD｜地圖圖資：OpenStreetMap Contributors (無須 API Key)
+        匯率估算：1 JPY ≈ 0.205 TWD｜地圖圖資：日本國土地理院 (GSI Japan) ／ 內建函館向量底圖（免 API Key）
       </div>
     </div>
   </footer>
@@ -1188,16 +1188,8 @@
 
     const keylessTileProviders = [
       {
-        name: "CartoDB 清晰底圖",
-        url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-        options: {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-          subdomains: "abcd",
-          maxZoom: 19
-        }
-      },
-      {
-        name: "日本國土地理院地圖",
+        type: "tile",
+        name: "日本國土地理院（淡色）",
         url: "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
         options: {
           attribution: '&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院 (GSI Japan)</a>',
@@ -1205,14 +1197,102 @@
         }
       },
       {
-        name: "Esri 街道底圖",
+        type: "tile",
+        name: "日本國土地理院（標準）",
+        url: "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
+        options: {
+          attribution: '&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院 (GSI Japan)</a>',
+          maxZoom: 18
+        }
+      },
+      {
+        type: "tile",
+        name: "Esri 全球街道圖",
         url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
         options: {
           attribution: 'Tiles &copy; Esri',
           maxZoom: 18
         }
+      },
+      {
+        type: "vector",
+        name: "內建函館向量底圖（免連線）"
       }
     ];
+
+    function createHakodateVectorBaseLayer() {
+      const group = L.layerGroup();
+
+      // 函館半島與大沼陸地輪廓（簡化精準座標）
+      const mainlandCoords = [
+        [42.060, 140.550], [42.060, 140.900], [41.765, 140.900],
+        [41.764, 140.825], [41.771, 140.793], [41.773, 140.775],
+        [41.760, 140.745], [41.755, 140.728], [41.744, 140.724],
+        [41.747, 140.706], [41.757, 140.695], [41.767, 140.705],
+        [41.769, 140.718], [41.775, 140.724], [41.792, 140.720],
+        [41.815, 140.705], [41.830, 140.660], [41.880, 140.580]
+      ];
+      L.polygon(mainlandCoords, {
+        color: "#94A3B8", weight: 1.5, fillColor: "#F8FAFC", fillOpacity: 1
+      }).addTo(group);
+
+      // 函館山輪廓
+      L.circle([41.7585, 140.7045], {
+        radius: 950, color: "#86EFAC", weight: 1, fillColor: "#DCFCE7", fillOpacity: 0.9
+      }).addTo(group);
+
+      // 五稜郭星形要塞
+      L.polygon([
+        [41.7988, 140.7568], [41.7975, 140.7576], [41.7976, 140.7595],
+        [41.7963, 140.7583], [41.7948, 140.7588], [41.7955, 140.7568],
+        [41.7948, 140.7548], [41.7963, 140.7553], [41.7976, 140.7541],
+        [41.7975, 140.7560]
+      ], {
+        color: "#0284C7", weight: 1.5, fillColor: "#BAE6FD", fillOpacity: 0.85
+      }).addTo(group);
+
+      // 大沼湖
+      L.polygon([
+        [41.978, 140.673], [41.988, 140.676], [41.995, 140.695],
+        [41.985, 140.708], [41.976, 140.692]
+      ], {
+        color: "#38BDF8", weight: 1.5, fillColor: "#BAE6FD", fillOpacity: 0.9
+      }).addTo(group);
+
+      // JR 函館本線背景線
+      L.polyline([
+        [41.7738, 140.7265], [41.8120, 140.7280], [41.8550, 140.7100],
+        [41.9048, 140.6484], [41.9818, 140.6708]
+      ], { color: "#CBD5E1", weight: 2, dashArray: "6, 6" }).addTo(group);
+
+      // 函館市電背景線
+      L.polyline([
+        [41.7803, 140.7855], [41.7905, 140.7518], [41.7738, 140.7265],
+        [41.7635, 140.7175], [41.7542, 140.7185]
+      ], { color: "#E2E8F0", weight: 2.5 }).addTo(group);
+
+      // 主要地標文字浮水印
+      const waterLabels = [
+        { pos: [41.785, 140.690], text: "函館灣" },
+        { pos: [41.745, 140.765], text: "津輕海峽" },
+        { pos: [41.796, 140.756], text: "五稜郭" },
+        { pos: [41.781, 140.786], text: "湯之川溫泉" },
+        { pos: [41.986, 140.690], text: "大沼湖" }
+      ];
+      waterLabels.forEach(lbl => {
+        L.marker(lbl.pos, {
+          interactive: false,
+          icon: L.divIcon({
+            className: "vector-label",
+            html: `<div style="font-size:11px;font-weight:700;color:#64748B;white-space:nowrap;text-shadow:0 1px 2px #fff;">${lbl.text}</div>`,
+            iconSize: [70, 16],
+            iconAnchor: [35, 8]
+          })
+        }).addTo(group);
+      });
+
+      return group;
+    }
 
     function getActivePlanObject() {
       const raw = dailyRoutePlans[activeMapDay];
@@ -1237,8 +1317,16 @@
       tileErrorCount = 0;
       const provider = keylessTileProviders[providerIndex % keylessTileProviders.length];
       const labelEl = document.getElementById("mapSourceLabel");
+      const mapEl = document.getElementById("hakodateMap");
       if (labelEl) labelEl.textContent = provider.name;
 
+      if (provider.type === "vector") {
+        if (mapEl) mapEl.style.background = "#DBEAFE";
+        activeTileLayer = createHakodateVectorBaseLayer().addTo(mapInstance);
+        return;
+      }
+
+      if (mapEl) mapEl.style.background = "#F0F9FF";
       activeTileLayer = L.tileLayer(provider.url, provider.options);
 
       activeTileLayer.on("tileerror", () => {
@@ -1895,7 +1983,7 @@
         fitBtn.addEventListener("click", () => renderDailyMapAndControls(true));
       }
 
-      // Map Source Switcher (CartoDB -> GSI Japan -> Esri -> Schematic)
+      // Map Source Switcher (GSI Pale -> GSI Std -> Esri -> Built-in Vector -> Schematic)
       const srcBtn = document.getElementById("toggleMapSourceBtn");
       if (srcBtn) {
         srcBtn.addEventListener("click", () => {
