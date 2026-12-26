@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>函館冬日深度旅行｜六天五夜互動地圖與行程提案 (2027/1/8 – 1/13)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Leaflet.js CSS & JS (Keyless OpenStreetMap + Fallback) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <style>
+    body { font-family: 'Inter', 'Noto Sans TC', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pin-badge {
+      width: 30px; height: 30px; border-radius: 9999px;
+      background: #0F172A; color: #fff; font-weight: 800; font-size: 12px;
+      display: flex; align-items: center; justify-content: center;
+      border: 2.5px solid #fff; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.35);
+    }
+    .pin-badge.start-pin { background: #0284C7; }
+    .pin-badge.end-pin { background: #BE123C; }
+    .route-mid-badge {
+      padding: 3px 8px; border-radius: 9999px; font-size: 11px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+      border: 1.5px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            harbor: '#0F172A',
+            crimson: '#BE123C',
+            ice: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              200: '#BAE6FD',
+              600: '#0284C7',
+              700: '#0369A1'
+            },
+            lantern: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              600: '#D97706',
+              700: '#B45309',
+              800: '#92400E'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/90 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-harbor text-sky-300 flex items-center justify-center shadow-xs">
+            <i class="fa-regular fa-snowflake text-lg"></i>
+          </span>
+          <div>
+            <div class="font-black text-base sm:text-lg text-harbor leading-tight">函館冬日深度旅行｜六天五夜提案</div>
+            <div class="text-[11px] text-slate-500 font-mono">2027/01/08 (五) – 01/13 (三)｜Patrick &amp; Emily</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button data-view="map" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-harbor text-white shadow-sm whitespace-nowrap transition flex items-center gap-1.5">
+          <i class="fa-solid fa-map-location-dot text-sky-300"></i> 單日互動地圖
+        </button>
+        <button data-view="itinerary" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-ice-600 whitespace-nowrap transition flex items-center gap-1.5">
+          <i class="fa-solid fa-calendar-days text-ice-600"></i> 六天五夜行程總覽
+        </button>
+        <button data-view="transport" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-amber-600 whitespace-nowrap transition flex items-center gap-1.5">
+          <i class="fa-solid fa-taxi text-amber-600"></i> 交通與計程車避險
+        </button>
+        <button data-view="food" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-lantern-600 whitespace-nowrap transition flex items-center gap-1.5">
+          <i class="fa-solid fa-utensils text-lantern-600"></i> 美食備案清單
+        </button>
+        <button data-view="tax-checklist" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-600 whitespace-nowrap transition flex items-center gap-1.5">
+          <i class="fa-solid fa-list-check text-emerald-600"></i> 2026/11 退稅新制＆行前清單
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Compact Flight & Accommodation Status Ribbon -->
+  <div class="bg-harbor text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 text-xs">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="font-bold text-amber-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-plane"></i> 星宇航空 (代號 <span class="font-mono underline">FUB8T4</span>｜SHAOCHIEH HSIAO & PEI JUN CHEN)
+        </span>
+        <span class="font-mono text-slate-200">去程 1/8 JX860 12:00 TPE T1 → 16:30 HKD</span>
+        <span class="font-mono text-slate-200">回程 1/13 JX861 18:00 HKD → 21:40 TPE T1</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-300">
+        <span><i class="fa-solid fa-bed text-sky-400 mr-1"></i>1/8–12 Comfort Hotel (¥30,091 含早)</span>
+        <span><i class="fa-solid fa-hot-tub-person text-amber-400 mr-1"></i>1/12 La Vista 函館灣 (¥25,740 含早)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: 單日互動地圖 (INTERACTIVE DAILY ROUTE MAP & TRANSPORT SWITCHER) -->
+    <!-- ===================================================================== -->
+    <section id="view-map" class="view-section space-y-5">
+      <!-- Header & Controls Bar -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-ice-50 border border-ice-200 text-ice-700 text-[11px] font-bold mb-1">
+              <i class="fa-solid fa-route"></i> INTERACTIVE DAILY ROUTE PLANNER
+            </div>
+            <h1 class="text-xl sm:text-2xl font-black text-harbor">單日互動行程地圖與交通工具即時切換面板</h1>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              切換每日頁籤查看串聯路線，並在下方每段移動中自由切換「電車/JR、巴士、計程車 GO/Uber、步行、纜車」，地圖路線、預估時間與車資會即時重新計算！
+            </p>
+          </div>
+
+          <!-- Global Preset Buttons & Google Maps Export -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="presetRecommendedBtn" type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-ice-600 text-white hover:bg-ice-700 shadow-xs transition flex items-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> 套用推薦路線
+            </button>
+            <button id="presetTaxiBtn" type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-lantern-50 text-lantern-800 border border-amber-300 hover:bg-lantern-100 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-taxi text-lantern-600"></i> 雪地省力計程車優先
+            </button>
+            <a id="openFullGoogleMapsBtn" href="#" target="_blank" rel="noopener"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-harbor text-white hover:bg-slate-800 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-right-from-square text-sky-300"></i> Google Maps 開啟本日完整路線
+            </a>
+          </div>
+        </div>
+
+        <!-- Day 1-6 Selector Tabs + Day 5 Split Toggle -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="mapDayTabs">
+            <button data-day="1" class="map-day-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-harbor text-white shadow-xs whitespace-nowrap transition">
+              Day 1 · 1/8 (五) 抵達採買
+            </button>
+            <button data-day="2" class="map-day-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-ice-100 whitespace-nowrap transition">
+              Day 2 · 1/9 (六) 大沼與湯之川
+            </button>
+            <button data-day="3" class="map-day-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-ice-100 whitespace-nowrap transition">
+              Day 3 · 1/10 (日) 朝市元町夜景
+            </button>
+            <button data-day="4" class="map-day-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-ice-100 whitespace-nowrap transition">
+              Day 4 · 1/11 (一) 五稜郭立待岬
+            </button>
+            <button data-day="5" class="map-day-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-ice-100 whitespace-nowrap transition">
+              Day 5 · 1/12 (二) 滑雪✕逛街換宿
+            </button>
+            <button data-day="6" class="map-day-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-ice-100 whitespace-nowrap transition">
+              Day 6 · 1/13 (三) 紅磚倉庫返台
+            </button>
+          </div>
+
+          <!-- Day 5 Split Route Toggle (Visible only on Day 5) -->
+          <div id="day5SplitControl" class="hidden items-center gap-1.5 bg-amber-50 border border-amber-200 p-1 rounded-xl self-start sm:self-auto">
+            <span class="text-[11px] font-bold text-amber-900 px-2">分頭路線：</span>
+            <button data-split="patrick" class="day5-split-btn active px-3 py-1 rounded-lg text-xs font-bold bg-harbor text-white transition">
+              🎿 Patrick 滑雪線
+            </button>
+            <button data-split="emily" class="day5-split-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-amber-100 transition">
+              🛍️ Emily 逛街線
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Split Workspace: Interactive Leaflet Map (Left/Top) + Interactive Transport Control Panel (Right/Bottom) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left 7 Columns: Leaflet Map + Legend + Daily Route Metrics -->
+        <div class="lg:col-span-7 space-y-4 lg:sticky lg:top-20">
+          <div class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm">
+            <!-- Map Top Banner -->
+            <div class="px-4 sm:px-5 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span id="mapDayBadge" class="text-[11px] font-mono font-bold text-sky-300 block">DAY 1 · 2027/1/8 (週五)</span>
+                <h2 id="mapDayTitle" class="text-sm sm:text-base font-bold">抵達雪國、站前採買手套與湯咖哩暖胃</h2>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="toggleMapSourceBtn" type="button"
+                  class="px-2.5 py-1 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/40 text-xs font-semibold text-sky-200 transition flex items-center gap-1"
+                  title="切換 CartoDB 清晰底圖 / 日本國土地理院 / Esri 街道圖 / 離線幾何地圖">
+                  <i class="fa-solid fa-layer-group"></i> <span id="mapSourceLabel">CartoDB 清晰底圖</span>
+                </button>
+                <button id="fitBoundsBtn" type="button"
+                  class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold text-white transition flex items-center gap-1">
+                  <i class="fa-solid fa-expand"></i> 全覽
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Map Canvas Container -->
+            <div class="relative w-full h-[360px] sm:h-[440px] lg:h-[490px] bg-sky-50">
+              <div id="hakodateMap" class="w-full h-full z-10"></div>
+              <!-- Offline / Sandboxed Schematic Coastline Overlay (Auto-activates if external tiles are blocked) -->
+              <div id="schematicMapOverlay" class="hidden absolute inset-0 z-20 bg-gradient-to-b from-sky-100 via-sky-50 to-slate-100 p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 bg-white/90 px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs">
+                  <span><i class="fa-solid fa-compass text-ice-600 mr-1"></i>函館互動路線示意圖（離線/無外部圖磚模式）</span>
+                  <button type="button" id="retryOnlineTilesBtn" class="text-ice-600 hover:underline">重新載入線上底圖</button>
+                </div>
+                <svg id="schematicSvg" viewBox="0 0 600 360" class="w-full h-full my-1 drop-shadow-xs"></svg>
+                <div class="text-[11px] text-slate-500 text-center">點擊任意站點或右側路段按鈕，路線與時間同步更新</div>
+              </div>
+            </div>
+
+            <!-- Map Color Legend -->
+            <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-bold text-harbor">路線圖例：</span>
+                <span class="flex items-center gap-1.5"><span class="w-4 h-1 bg-[#0284C7] inline-block rounded"></span> 電車 / JR</span>
+                <span class="flex items-center gap-1.5"><span class="w-4 h-0 border-t-2 border-dashed border-[#EA580C] inline-block"></span> 巴士 / 接駁車</span>
+                <span class="flex items-center gap-1.5"><span class="w-4 h-1 bg-[#D97706] inline-block rounded"></span> 計程車 GO/Uber</span>
+                <span class="flex items-center gap-1.5"><span class="w-4 h-0 border-t-2 border-dotted border-[#059669] inline-block"></span> 步行</span>
+                <span class="flex items-center gap-1.5"><span class="w-4 h-1 bg-[#7C3AED] inline-block rounded"></span> 空中纜車</span>
+              </div>
+              <span class="text-slate-400">點擊地圖標記或下方路段可定位</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Daily Route Totals Bar -->
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs">
+              <div class="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
+                <i class="fa-regular fa-clock text-ice-600"></i> 本日純移動總時間
+              </div>
+              <div id="totalDurationDisplay" class="text-lg sm:text-xl font-black text-harbor font-mono mt-1">-- 分鐘</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">隨所選交通工具即時更新</div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs">
+              <div class="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
+                <i class="fa-solid fa-yen-sign text-lantern-600"></i> 本日預估交通總車資
+              </div>
+              <div id="totalCostDisplay" class="text-lg sm:text-xl font-black text-lantern-700 font-mono mt-1">¥0</div>
+              <div id="totalCostTwdDisplay" class="text-[11px] text-slate-500 font-mono mt-0.5">約 NT$0 (每人/分攤參考)</div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs">
+              <div class="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
+                <i class="fa-solid fa-route text-emerald-600"></i> 本日移動總距離
+              </div>
+              <div id="totalDistanceDisplay" class="text-lg sm:text-xl font-black text-harbor font-mono mt-1">0.0 km</div>
+              <div id="totalStopsDisplay" class="text-[11px] text-slate-400 mt-0.5">共 0 個停靠站點</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Interactive Leg-by-Leg Transport Control Panel -->
+        <div class="lg:col-span-5 space-y-3.5" id="routeLegsPanel">
+          <!-- Dynamically populated leg cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: 六天五夜行程總覽 (COMPLETE 6-DAY ITINERARY & HOTELS)          -->
+    <!-- ===================================================================== -->
+    <section id="view-itinerary" class="view-section hidden space-y-8">
+      <!-- Hotels Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-3 py-1 rounded-full bg-ice-100 text-ice-700 text-xs font-bold">前四晚 · 1/8 – 1/12（4 晚）</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Comfort+Hotel+Hakodate" target="_blank" rel="noopener"
+              class="text-xs font-semibold text-ice-600 hover:underline flex items-center gap-1">
+              <i class="fa-solid fa-location-dot"></i> Google 地圖
+            </a>
+          </div>
+          <h3 class="text-lg font-bold text-harbor">Comfort Hotel Hakodate（函館舒適酒店）</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            JR 函館站正對面步行 2 分鐘，雪地免拖行李！緊鄰函館朝市與市電站，早上搭 JR 去大沼公園、七飯滑雪場最方便，含免費早餐。
+          </p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-mono font-black text-harbor text-sm">¥30,091 <span class="font-normal text-slate-500">(約 NT$6,170｜4晚含早)</span></span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">1/6 前免費取消・1/3 扣款</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-amber-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-3 py-1 rounded-full bg-lantern-100 text-lantern-700 text-xs font-bold">最後一晚 · 1/12 – 1/13（1 晚）</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=La+Vista+Hakodate+Bay" target="_blank" rel="noopener"
+              class="text-xs font-semibold text-lantern-700 hover:underline flex items-center gap-1">
+              <i class="fa-solid fa-location-dot"></i> Google 地圖
+            </a>
+          </div>
+          <h3 class="text-lg font-bold text-harbor">La Vista 函館灣（La Vista Hakodate Bay）</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            13 樓頂樓天然溫泉港景露天風呂，附免費冰棒與宵夜醬油拉麵，「北之番屋」自製鮭魚卵海鮮勝手丼早餐更是函館傳奇，緊鄰金森紅磚倉庫。
+          </p>
+          <div class="mt-4 pt-3 border-t border-amber-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-mono font-black text-lantern-700 text-sm">¥25,740 <span class="font-normal text-slate-500">(約 NT$5,280｜含最強早餐)</span></span>
+            <span class="px-2 py-0.5 rounded bg-lantern-50 text-lantern-800 border border-amber-200">現地付款（另付 ¥150/人入湯稅）</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full 6-Day Timeline Cards -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ice-600">FULL 6-DAY SCHEDULE</span>
+          <h2 class="text-2xl font-black text-harbor">六天五夜完整行程與防踩雷總覽</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggleTransitDetailsBtn" type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-ice-50 text-ice-700 border border-ice-200 hover:bg-ice-100 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved"></i> <span id="transitToggleLabel">顯示詳細交通移動與防踩雷</span>
+          </button>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="overviewDayFilter">
+            <button data-day="all" class="ov-day-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-harbor text-white">全部</button>
+            <button data-day="1" class="ov-day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700">D1</button>
+            <button data-day="2" class="ov-day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700">D2</button>
+            <button data-day="3" class="ov-day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700">D3</button>
+            <button data-day="4" class="ov-day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700">D4</button>
+            <button data-day="5" class="ov-day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700">D5</button>
+            <button data-day="6" class="ov-day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700">D6</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="fullOverviewContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2.5: 交通與計程車避險 (TRANSIT PASSES & TAXI RESCUE MATRIX)      -->
+    <!-- ===================================================================== -->
+    <section id="view-transport" class="view-section hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">WINTER TRANSIT & TAXI STRATEGY</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-harbor mt-0.5">函館冬季交通卡規則與計程車避險指南</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
+          函館市區計程車數量充足（起跳價約 ¥600–700），提前下載 <strong>GO</strong> 與 <strong>Uber</strong> App 並綁定台灣信用卡，能化解多數雪地提行李與公車班次少的風險；但郊區與冬季封山路段仍需嚴格遵守時刻表。
+        </p>
+
+        <!-- 4 Core Payment & Ticket Rules -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-bold text-amber-700 mb-1"><i class="fa-solid fa-mobile-screen-button mr-1"></i>計程車叫車 App</div>
+            <h3 class="font-bold text-sm text-harbor">GO（ゴー）＆ Uber</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">台灣先下載並綁定信用卡。函館站前、五稜郭、La Vista 灣區叫車極快，短程 10 分鐘車資約 ¥1,000–1,600。</p>
+          </div>
+          <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-4">
+            <div class="text-xs font-bold text-rose-700 mb-1"><i class="fa-solid fa-ban mr-1"></i>IC 卡付費陷阱</div>
+            <h3 class="font-bold text-sm text-harbor">JR 大沼公園站不可刷西瓜卡</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">市電與函館巴士可刷 Suica / ICOCA，但<strong>大沼公園站無 IC 閘門</strong>且特急北斗全車指定席，務必先買紙本票。</p>
+          </div>
+          <div class="rounded-2xl bg-ice-50 border border-ice-200 p-4">
+            <div class="text-xs font-bold text-ice-700 mb-1"><i class="fa-solid fa-ticket mr-1"></i>JR 紙本票一次買齊</div>
+            <h3 class="font-bold text-sm text-harbor">Day 1 晚上在函館站購票</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">一次買好 <strong>Day 2 函館 ↔ 大沼公園（來回指定席）</strong>與 <strong>Day 5 函館 ↔ 新函館北斗</strong>車票。</p>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-700 mb-1"><i class="fa-solid fa-train-tram mr-1"></i>市電一日券攻略</div>
+            <h3 class="font-bold text-sm text-harbor">函館市電 1 日券（¥600）</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed"><strong>Day 3</strong> 與 <strong>Day 4</strong> 皆會搭市電 3–4 趟以上，第一趟上車直接向司機購買 ¥600 一日券最划算。</p>
+          </div>
+        </div>
+
+        <!-- 3 Taxi Saves vs 3 Taxi Cannot Rescue -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <div class="rounded-3xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-3">
+            <h3 class="font-black text-base text-emerald-900 flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-emerald-600"></i> 計程車「可以完美避開」的 3 大行程風險
+            </h3>
+            <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+              <div class="bg-white rounded-xl p-3 border border-emerald-100">
+                <strong class="text-harbor">1. Day 2 中午「趕不上 12:15 修道院直達巴士」：</strong>
+                <p class="mt-0.5">5 系統公車一小時僅一班。若錯過 12:15，先搭市電到「湯之川溫泉」站，再轉計程車上修道院僅 8–10 分鐘（約 ¥1,600–1,900），立刻救回 1 小時。</p>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-emerald-100">
+                <strong class="text-harbor">2. Day 5 傍晚「血拼戰利品 ＋ 兩咖大行李換宿」：</strong>
+                <p class="mt-0.5">Emily 從昭和商圈搭計程車，先繞到 Comfort Hotel 門口載 Patrick 與寄放的大行李箱，再原車直達 La Vista 函館灣（全程約 ¥2,200–2,800），雪地免拖行李轉車。</p>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-emerald-100">
+                <strong class="text-harbor">3. Day 6 下午「金森紅磚倉庫 → 函館機場」退稅時間壓力：</strong>
+                <p class="mt-0.5">請 La Vista 櫃檯叫計程車直達機場僅 20–25 分鐘（約 ¥3,500–4,200），15:05 出發即可在 15:30 前抵達機場先辦退稅申報再托運。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-rose-200 bg-rose-50/40 p-5 space-y-3">
+            <h3 class="font-black text-base text-rose-900 flex items-center gap-2">
+              <i class="fa-solid fa-triangle-exclamation text-rose-600"></i> 計程車「救不了」的 3 個例外（務必注意）
+            </h3>
+            <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+              <div class="bg-white rounded-xl p-3 border border-rose-100">
+                <strong class="text-harbor">1. Day 2 大沼公園 ＆ Day 5 七飯滑雪場（郊區無空車）：</strong>
+                <p class="mt-0.5">距離市區 30–40 公里（單趟車資破萬日圓）且雪場現場叫不到計程車。Patrick 務必搭上 <strong>16:00 末班免費接駁巴士</strong>下山。</p>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-rose-100">
+                <strong class="text-harbor">2. Day 3 函館山看夜景（冬季登山道全線封閉）：</strong>
+                <p class="mt-0.5">11 月中旬至 4 月中旬所有汽車（含計程車）禁止上山，纜車是唯一方式；出發前先查官網確認未因強風停駛。</p>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-rose-100">
+                <strong class="text-harbor">3. Day 4 立待岬（偏僻海崖、回程無排班車）：</strong>
+                <p class="mt-0.5">立待岬現場無排班計程車且 App 常需等 20 分鐘以上。若搭計程車前往，務必請司機<strong>原地等候 15 分鐘</strong>原車載回（等候費約 ¥1,000）。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: 美食備案清單 (FOOD BACKUP DIRECTORY)                          -->
+    <!-- ===================================================================== -->
+    <section id="view-food" class="view-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-lantern-600">HAKODATE GOURMET DIRECTORY</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-harbor mt-0.5">函館美食與伴手禮備案清單</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">臨時想換口味或行程有空檔時隨時挑選，點擊卡片即可開啟 Google Maps 導航。</p>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="foodTabs">
+          <button data-cat="all" class="food-tab active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-lantern-600 text-white shadow-sm whitespace-nowrap transition">全部</button>
+          <button data-cat="seafood" class="food-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-lantern-600 whitespace-nowrap transition">海鮮・丼飯</button>
+          <button data-cat="ramen" class="food-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-lantern-600 whitespace-nowrap transition">拉麵・洋食</button>
+          <button data-cat="sushi" class="food-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-lantern-600 whitespace-nowrap transition">壽司・燒肉・鍋物</button>
+          <button data-cat="fastfood" class="food-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-lantern-600 whitespace-nowrap transition">速食・便當</button>
+          <button data-cat="sweet" class="food-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-lantern-600 whitespace-nowrap transition">甜點・伴手禮</button>
+        </div>
+      </div>
+
+      <div id="foodGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: 免稅與行前清單 (2026/11 TAX-FREE REFUND & CHECKLIST)          -->
+    <!-- ===================================================================== -->
+    <section id="view-tax-checklist" class="view-section hidden space-y-8">
+      <!-- 2026/11 Tax-Free New Rules -->
+      <div class="bg-harbor text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/15 pb-5 mb-6">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 text-xs font-bold mb-1">2026/11/1 起全面實施新制</span>
+            <h2 class="text-xl sm:text-2xl font-black">日本免稅購物教學｜「先付後退（Refund Method）」</h2>
+          </div>
+          <div class="text-xs text-slate-300 bg-white/10 px-3.5 py-2 rounded-xl">
+            退稅門檻：同店同日 <strong class="text-amber-300">¥5,000（未稅）</strong> 以上
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs font-mono font-bold text-sky-300 mb-1">STEP 01</div>
+            <h3 class="font-bold text-base mb-1.5">備好護照與入境章</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">函館機場入境時務必確認蓋有入境章（走自動通關需主動向櫃台補蓋）。離境前 90 天內購買才適用。</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs font-mono font-bold text-sky-300 mb-1">STEP 02</div>
+            <h3 class="font-bold text-base mb-1.5">店內結帳付「含稅價」</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">新制不再現場折抵！出示護照並先付含稅金額，務必將每張退稅收據與購物明細集中收好。</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs font-mono font-bold text-amber-300 mb-1">STEP 03</div>
+            <h3 class="font-bold text-base mb-1.5">離境日「先申報、再托運」</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">1/13 抵達函館機場後，先用海關端末或 Visit Japan Web 完成出境申報；綠燈可直接報到，紅燈需海關檢查。</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs font-mono font-bold text-emerald-300 mb-1">STEP 04</div>
+            <h3 class="font-bold text-base mb-1.5">領回消費稅退款</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">完成海關確認後，依店家／系統指定方式領回消費稅。規則簡化，已取消消耗品封裝限制。</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-rose-500/15 border border-rose-400/40 p-4 flex items-start gap-3">
+          <i class="fa-solid fa-triangle-exclamation text-rose-400 text-lg mt-0.5"></i>
+          <div class="text-xs sm:text-sm text-rose-100 leading-relaxed">
+            <strong class="text-white">⚠️ 最容易踩雷提醒：</strong>
+            同一張收據上的商品，離境時必須「全部」備齊受檢，缺一樣整筆就不能退稅！建議 1/13 最晚 15:30 抵達函館機場先辦出境申報再托運行李。
+          </div>
+        </div>
+      </div>
+
+      <!-- Budget & Checklist Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Budget Summary -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-ice-600">BUDGET ESTIMATION</span>
+            <h2 class="text-xl sm:text-2xl font-black text-harbor mt-0.5">人均總花費估算</h2>
+            <p class="text-xs text-slate-500 mt-1">不含機票與滑雪裝備租借｜匯率以 1 日圓 ≈ 0.205 台幣估算</p>
+
+            <div class="mt-5 p-4 rounded-2xl bg-ice-50 border border-ice-100">
+              <div class="text-xs font-semibold text-ice-700">六天五夜預估總預算（每人）</div>
+              <div class="text-2xl sm:text-3xl font-black text-harbor font-mono mt-1">NT$10,800 – 13,500</div>
+              <div class="text-[11px] text-slate-500 mt-1">依個人伴手禮購物與計程車分攤次數彈性調整</div>
+            </div>
+
+            <div class="mt-5 space-y-3.5 text-sm">
+              <div class="flex items-start justify-between pb-3 border-b border-slate-100">
+                <div>
+                  <div class="font-bold text-harbor">住宿 5 晚（皆含早餐）</div>
+                  <div class="text-xs text-slate-500">Comfort 4 晚 + La Vista 1 晚（雙人總計 ¥55,831）</div>
+                </div>
+                <div class="font-mono font-bold text-harbor">約 NT$5,725／人</div>
+              </div>
+              <div class="flex items-start justify-between pb-3 border-b border-slate-100">
+                <div>
+                  <div class="font-bold text-harbor">餐食 6 天（午晚餐與點心）</div>
+                  <div class="text-xs text-slate-500">湯咖哩、朝市活烏賊、阿佐利壽喜燒、鹽拉麵、成吉思汗</div>
+                </div>
+                <div class="font-mono font-bold text-harbor">NT$3,100 – 5,100</div>
+              </div>
+              <div class="flex items-start justify-between">
+                <div>
+                  <div class="font-bold text-harbor">交通與景點門票</div>
+                  <div class="text-xs text-slate-500">機場巴士、大沼特急、市電一日券、纜車、五稜郭塔、植物園</div>
+                </div>
+                <div class="font-mono font-bold text-harbor">約 NT$2,000／人</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-2">
+            <i class="fa-solid fa-coins text-amber-500"></i>
+            <span>小提醒：大沼冰釣、JR 車票與朝市小店建議備足日圓現金。</span>
+          </div>
+        </div>
+
+        <!-- Interactive Checklist -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-lantern-600">INTERACTIVE CHECKLIST</span>
+              <h2 class="text-xl sm:text-2xl font-black text-harbor mt-0.5">出發前＆行前關鍵確認清單</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="checklistProgress" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">0 / 0 完成</span>
+              <button id="resetChecklistBtn" type="button" class="text-xs text-slate-400 hover:text-slate-600 underline">重設</button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">勾選狀態會自動儲存在您的瀏覽器中，出發前逐一打勾不遺漏！</p>
+          <div id="checklistItems" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-harbor text-slate-400 py-7 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 text-white font-bold">
+        <i class="fa-regular fa-snowflake text-sky-400"></i>
+        <span>HAKODATE WINTER 2027｜Patrick & Emily 六天五夜互動行程手冊</span>
+      </div>
+      <div>
+        匯率估算：1 JPY ≈ 0.205 TWD｜地圖圖資：OpenStreetMap Contributors (無須 API Key)
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. TRANSPORT MODE STYLING DEFINITIONS
+    // =========================================================================
+    const modeStyles = {
+      train: {
+        label: "電車 / JR",
+        icon: "fa-train-tram",
+        color: "#0284C7",
+        dashArray: null,
+        badgeBg: "#0284C7",
+        badgeText: "#FFFFFF"
+      },
+      bus: {
+        label: "巴士 / 接駁車",
+        icon: "fa-bus",
+        color: "#EA580C",
+        dashArray: "8, 6",
+        badgeBg: "#EA580C",
+        badgeText: "#FFFFFF"
+      },
+      taxi: {
+        label: "計程車 GO/Uber",
+        icon: "fa-taxi",
+        color: "#D97706",
+        dashArray: null,
+        badgeBg: "#B45309",
+        badgeText: "#FFFFFF"
+      },
+      walk: {
+        label: "步行",
+        icon: "fa-person-walking",
+        color: "#059669",
+        dashArray: "3, 6",
+        badgeBg: "#059669",
+        badgeText: "#FFFFFF"
+      },
+      ropeway: {
+        label: "空中纜車",
+        icon: "fa-cable-car",
+        color: "#7C3AED",
+        dashArray: null,
+        badgeBg: "#7C3AED",
+        badgeText: "#FFFFFF"
+      }
+    };
+
+    // =========================================================================
+    // 2. COMPLETE 6-DAY ROUTE PLANS WITH GPS & MULTI-MODE OPTIONS
+    // =========================================================================
+    const dailyRoutePlans = {
+      "1": {
+        planKey: "d1",
+        badge: "DAY 1 · 2027/1/8 (週五)",
+        title: "抵達雪國、站前採買手套與湯咖哩暖胃",
+        stops: [
+          { name: "函館機場（HKD）", time: "16:30", lat: 41.7700, lng: 140.8222, note: "星宇 JX860 抵達，確認護照蓋妥入境章（退稅必備）。" },
+          { name: "Comfort Hotel 函館", time: "17:45", lat: 41.7728, lng: 140.7282, note: "JR 函館站正對面步行 2 分鐘，先辦理入住放行李。" },
+          { name: "HAKOVIVA & JR 函館站商場", time: "18:00", lat: 41.7738, lng: 140.7265, note: "採買防風保暖手套、防滑鞋套；順便買好明天大沼 JR 來回紙本票。" },
+          { name: "Soup Curry Begirama", time: "19:15", lat: 41.7705, lng: 140.7335, note: "站前松風町人氣湯咖哩，必點箱館魷魚墨魚或烤雞腿湯咖哩。" },
+          { name: "Comfort Hotel 函館（休息）", time: "20:30", lat: 41.7728, lng: 140.7282, note: "沿途逛松風町藥妝店補齊暖暖包，回飯店早點休息。" }
+        ],
+        legs: [
+          {
+            fromIdx: 0, toIdx: 1, distanceKm: 8.8, defaultMode: "bus",
+            options: [
+              {
+                mode: "bus", durationMin: 20, fareJpy: 700, fareNote: "¥700／人（可刷西瓜卡）",
+                boarding: "機場國際線外 3 號站牌 ➔ 帝產巴士至「JR 函館站前」",
+                detail: "班機抵達後約 20–30 分鐘發車，沿津輕海峽海岸線直達函館站前免搬行李轉車，下車步行 2 分鐘即達 Comfort Hotel。",
+                warning: "若國際線延誤，帝產巴士通常會配合班機調整發車時間。",
+                path: [[41.7700, 140.8222], [41.7732, 140.7935], [41.7662, 140.7610], [41.7652, 140.7375], [41.7728, 140.7282]]
+              },
+              {
+                mode: "taxi", durationMin: 18, fareJpy: 3400, fareNote: "約 ¥3,200–3,600／車（兩人約 ¥1,700/人）",
+                boarding: "機場排班計程車經市區幹道直達 Comfort Hotel 函館門口",
+                detail: "兩人分攤每人約 NT$350，完全免等公車與雪地拖行李，直接停在飯店門口。",
+                warning: "下車時請確認後車廂隨身物品。",
+                path: [[41.7700, 140.8222], [41.7810, 140.7910], [41.7825, 140.7580], [41.7765, 140.7390], [41.7728, 140.7282]]
+              }
+            ]
+          },
+          {
+            fromIdx: 1, toIdx: 2, distanceKm: 0.2, defaultMode: "walk",
+            options: [
+              {
+                mode: "walk", durationMin: 2, fareJpy: 0, fareNote: "免費步行",
+                boarding: "飯店門口過斑馬線即達 HAKOVIVA 與 JR 函館站",
+                detail: "先到站內綠色窗口或售票機買好 Day 2 大沼公園來回指定席紙本車票，再逛站內商店選購手套。",
+                warning: "JR 函館站內商場 20:00 打烊，建議放完行李立刻過來逛。"
+              }
+            ]
+          },
+          {
+            fromIdx: 2, toIdx: 3, distanceKm: 0.6, defaultMode: "walk",
+            options: [
+              {
+                mode: "walk", durationMin: 7, fareJpy: 0, fareNote: "免費步行",
+                boarding: "沿站前大通往「松風町」方向直行（位於 A-GATE HOTEL 1F）",
+                detail: "人行道平坦好走，沿途還會經過函館站前冬季光之隧道燈飾。",
+                warning: "湯咖哩湯底售完會提早打烊，務必 19:30 前入店。"
+              },
+              {
+                mode: "taxi", durationMin: 3, fareJpy: 700, fareNote: "起跳價約 ¥700／車",
+                boarding: "函館站前排班計程車直達 Soup Curry Begirama",
+                detail: "若抵達時間較晚怕湯底賣完，可搭短程計程車搶時間。",
+                warning: "距離很近，通常步行即可。"
+              }
+            ]
+          },
+          {
+            fromIdx: 3, toIdx: 4, distanceKm: 0.6, defaultMode: "walk",
+            options: [
+              {
+                mode: "walk", durationMin: 7, fareJpy: 0, fareNote: "免費步行",
+                boarding: "原路散步返回 Comfort Hotel 函館",
+                detail: "順路可逛松風町營業至 21:00–22:00 的鶴羽藥妝或札幌藥妝補齊防寒小物。",
+                warning: "明天一早 08:56 要搭 JR 特急，今晚提早準備冰釣隨身包。"
+              }
+            ]
+          }
+        ]
+      },
+      "2": {
+        planKey: "d2",
+        badge: "DAY 2 · 2027/1/9 (週六)",
+        title: "大沼冰釣公魚、修道院雪景、泡湯猴與百年湯倉神社",
+        stops: [
+          { name: "Comfort Hotel 函館（出發）", time: "08:40", lat: 41.7728, lng: 140.7282, note: "步行 2 分鐘至 JR 函館站月台。" },
+          { name: "大沼國定公園（冰釣公魚）", time: "09:30", lat: 41.9818, lng: 140.6708, note: "結冰湖面親手釣西太公魚現炸酥脆享用，買沼之家大沼糰子。" },
+          { name: "特拉普派修道院", time: "13:00", lat: 41.7878, lng: 140.8286, note: "日本最古老女子修道院，紅磚哥德建築配雪景，吃市民之森霜淇淋。" },
+          { name: "函館市熱帶植物園", time: "14:30", lat: 41.7745, lng: 140.7932, note: "冬季限定日本獼猴泡溫泉，搭配津輕海峽海景（16:30 閉園）。" },
+          { name: "湯倉神社 ＆ 湯之川免費足湯", time: "16:15", lat: 41.7803, lng: 140.7855, note: "釣烏賊造型神籤、泡免費足湯；週六 18:00 還可順看湯之川冬季煙火！" },
+          { name: "阿佐利本店／Comfort Hotel", time: "18:30", lat: 41.7588, lng: 140.7192, note: "返回市區享用百年老店阿佐利壽喜燒（需預約）或回站前休息。" }
+        ],
+        legs: [
+          {
+            fromIdx: 0, toIdx: 1, distanceKm: 28.5, defaultMode: "train",
+            options: [
+              {
+                mode: "train", durationMin: 28, fareJpy: 1240, fareNote: "約 ¥1,240／人（需紙本票）",
+                boarding: "JR 函館站 08:56 發「特急北斗 5 號」➔ 09:24 抵大沼公園站",
+                detail: "出站步行 5 分鐘即達大沼公園廣場冰釣場（約 ¥2,000–3,000 含釣具與現炸試吃）。",
+                warning: "大沼公園站不能刷西瓜卡，且特急全車指定席，務必持前晚買好的紙本車票進站！"
+              }
+            ]
+          },
+          {
+            fromIdx: 1, toIdx: 2, distanceKm: 34.0, defaultMode: "train",
+            options: [
+              {
+                mode: "train", durationMin: 90, fareJpy: 1740, fareNote: "JR ¥1,240 + 巴士 ¥500（共 ¥1,740/人）",
+                boarding: "11:29 JR 特急北斗 84 號回函館站（11:54 抵）➔ 站前 4 號牌轉 12:15 函館巴士 5 系統",
+                detail: "11:54 抵函館站，出站轉 12:15 直達公車於 13:00 抵達「トラピスチヌ前」（修道院正門口）。",
+                warning: "關鍵銜接！若錯過 12:15 巴士（一小時一班），請立刻切換下方「計程車救援方案」。",
+                path: [[41.9818, 140.6708], [41.9048, 140.6484], [41.8210, 140.7250], [41.7738, 140.7265], [41.7760, 140.7680], [41.7810, 140.8050], [41.7878, 140.8286]]
+              },
+              {
+                mode: "taxi", durationMin: 75, fareJpy: 2050, fareNote: "JR ¥1,240 + 市電 ¥250 + 計程車約 ¥1,800/車",
+                boarding: "JR 回函館站 ➔ 搭市電至湯之川溫泉 ➔ 轉 GO/Uber 計程車上修道院（8 分鐘）",
+                detail: "錯過 12:15 直達公車的最佳救援路線，不必在站前枯等 1 小時，把時間全部搶回來。",
+                warning: "先搭市電到湯之川再轉計程車，比直接從函館站搭計程車省下超過 ¥2,500。",
+                path: [[41.9818, 140.6708], [41.9048, 140.6484], [41.7738, 140.7265], [41.7905, 140.7518], [41.7803, 140.7855], [41.7855, 140.8120], [41.7878, 140.8286]]
+              }
+            ]
+          },
+          {
+            fromIdx: 2, toIdx: 3, distanceKm: 3.8, defaultMode: "bus",
+            options: [
+              {
+                mode: "bus", durationMin: 27, fareJpy: 300, fareNote: "¥300／人（可刷西瓜卡）",
+                boarding: "修道院正門對面站牌 14:10 函館巴士 5 系統 ➔ 湯之川溫泉下車步行 9 分",
+                detail: "14:28 抵達湯之川溫泉站，沿海岸方向步行約 8–10 分鐘抵達熱帶植物園（門票 ¥300）。",
+                warning: "植物園 16:30 閉園，若在修道院逛到超過 14:10，建議直接改搭計程車下山。",
+                path: [[41.7878, 140.8286], [41.7835, 140.8065], [41.7803, 140.7855], [41.7745, 140.7932]]
+              },
+              {
+                mode: "taxi", durationMin: 8, fareJpy: 1500, fareNote: "約 ¥1,400–1,600／車（兩人約 ¥750/人）",
+                boarding: "修道院門口用 GO App 叫計程車沿海岸捷徑直達熱帶植物園門口",
+                detail: "車程僅 8 分鐘且免在雪地步行 10 分鐘，看猴子泡湯時間最充裕。",
+                warning: "修道院山坡上較少空車巡邏，建議用 GO App 叫車。",
+                path: [[41.7878, 140.8286], [41.7765, 140.8140], [41.7738, 140.8015], [41.7745, 140.7932]]
+              }
+            ]
+          },
+          {
+            fromIdx: 3, toIdx: 4, distanceKm: 1.1, defaultMode: "walk",
+            options: [
+              {
+                mode: "walk", durationMin: 15, fareJpy: 0, fareNote: "免費步行",
+                boarding: "植物園沿湯之川溫泉街步行 10 分至湯倉神社 ➔ 再走 5 分至免費足湯",
+                detail: "湯倉神社開放至 17:30，必抽烏賊造型籤；免費足湯「湯巡り舞台」就在市電站旁（開放至 21:00）。",
+                warning: "泡免費足湯需自備小毛巾擦腳；週六 18:00 在湯之川海岸有冬季煙火可順道觀賞。"
+              }
+            ]
+          },
+          {
+            fromIdx: 4, toIdx: 5, distanceKm: 6.2, defaultMode: "train",
+            options: [
+              {
+                mode: "train", durationMin: 38, fareJpy: 260, fareNote: "¥260／人（可刷西瓜卡）",
+                boarding: "湯之川溫泉站搭函館市電（2 系統往谷地頭）➔ 經五稜郭至寶來町站（阿佐利）",
+                detail: "足湯旁就是市電站牌，一班車直達寶來町吃阿佐利壽喜燒或回函館站前。",
+                warning: "阿佐利壽喜燒晚餐極熱門，務必提前預約。",
+                path: [[41.7803, 140.7855], [41.7905, 140.7518], [41.7738, 140.7265], [41.7635, 140.7175], [41.7588, 140.7192]]
+              },
+              {
+                mode: "taxi", durationMin: 18, fareJpy: 2400, fareNote: "約 ¥2,200–2,600／車（兩人約 ¥1,200/人）",
+                boarding: "湯之川溫泉市電站旁排班計程車沿津輕海峽海濱道路直達寶來町",
+                detail: "看完 18:00 冬季煙火後若想快速進市區吃晚餐，計程車走海濱線可省去一半車程。",
+                warning: "煙火結束瞬間較多人叫車，可先泡個足湯避開人潮。",
+                path: [[41.7803, 140.7855], [41.7715, 140.7740], [41.7632, 140.7510], [41.7595, 140.7310], [41.7588, 140.7192]]
+              }
+            ]
+          }
+        ]
+      },
+      "3": {
+        planKey: "d3",
+        badge: "DAY 3 · 2027/1/10 (週日)",
+        title: "朝市現釣活烏賊、元町開港洋館教會與函館山百萬夜景",
+        stops: [
+          { name: "Comfort Hotel 函館", time: "08:25", lat: 41.7728, lng: 140.7282, note: "飯店享用免費早餐後步行出發。" },
+          { name: "函館朝市（駅二市場）", time: "08:30", lat: 41.7706, lng: 140.7255, note: "親手釣透明活烏賊現切刺身，再吃海膽干貝海鮮丼。" },
+          { name: "元町洋館＆教會群（舊函館區公會堂）", time: "11:30", lat: 41.7651, lng: 140.7088, note: "藍黃撞色公會堂、舊英國領事館、東正教會與天主教元町教會。" },
+          { name: "船魂神社 ＆ 八幡坂坡道", time: "14:00", lat: 41.7634, lng: 140.7115, note: "北海道最古神社參拜，接著到直通海港的筆直雪白八幡坂拍照。" },
+          { name: "函館山空中纜車山頂展望台", time: "16:00", lat: 41.7592, lng: 140.7038, note: "16:20 日落前登頂卡位，欣賞雙海灣沙漏百萬夜景與尋找愛心燈飾。" },
+          { name: "海灣區 羊羊亭成吉思汗烤肉", time: "18:30", lat: 41.7662, lng: 140.7172, note: "大啖鮮嫩無腥味北海道生羔羊肉，餐後散步或搭市電回飯店。" }
+        ],
+        legs: [
+          {
+            fromIdx: 0, toIdx: 1, distanceKm: 0.3, defaultMode: "walk",
+            options: [
+              {
+                mode: "walk", durationMin: 3, fareJpy: 0, fareNote: "免費步行",
+                boarding: "走出飯店過馬路即達函館朝市駅二市場",
+                detail: "朝市活烏賊水槽非常熱門，08:30–09:00 前抵達較不用排長隊。",
+                warning: "釣起活烏賊時常會噴水，站起時請稍微閃避。"
+              }
+            ]
+          },
+          {
+            fromIdx: 1, toIdx: 2, distanceKm: 1.8, defaultMode: "train",
+            options: [
+              {
+                mode: "train", durationMin: 15, fareJpy: 600, fareNote: "建議買市電 1 日券 ¥600／人",
+                boarding: "函館站前搭函館市電（5 系統往函館船塢前）➔ 末廣町下車步行上坡 7 分",
+                detail: "今日市電會搭 3 趟以上，第一趟上車直接向司機購買「市電 1 日券（¥600）」最划算。",
+                warning: "元町區全是斜坡，雪地步行請務必套好防滑鞋套。",
+                path: [[41.7706, 140.7255], [41.7685, 140.7225], [41.7640, 140.7165], [41.7670, 140.7115], [41.7651, 140.7088]]
+              },
+              {
+                mode: "taxi", durationMin: 8, fareJpy: 1000, fareNote: "約 ¥900–1,100／車（兩人約 ¥500/人）",
+                boarding: "函館站前排班計程車直達「舊函館區公會堂」門口",
+                detail: "直接開到元町高處，省去從末廣町走雪地斜坡上山的體力。",
+                warning: "元町單行道較多，請司機停在公會堂前廣場即可。",
+                path: [[41.7706, 140.7255], [41.7662, 140.7192], [41.7625, 140.7130], [41.7651, 140.7088]]
+              }
+            ]
+          },
+          {
+            fromIdx: 2, toIdx: 3, distanceKm: 0.5, defaultMode: "walk",
+            options: [
+              {
+                mode: "walk", durationMin: 8, fareJpy: 0, fareNote: "免費步行",
+                boarding: "沿元町山麓橫向散步經教會群 ➔ 船魂神社 ➔ 八幡坂",
+                detail: "沿途都是充滿異國風情的歷史建築與雪景坡道，邊走邊拍非常順路。",
+                warning: "八幡坂中間為車道，拍照請站在兩側人行道階梯上，切勿站馬路中央。"
+              }
+            ]
+          },
+          {
+            fromIdx: 3, toIdx: 4, distanceKm: 0.7, defaultMode: "ropeway",
+            options: [
+              {
+                mode: "ropeway", durationMin: 12, fareJpy: 1800, fareNote: "纜車來回 ¥1,800／人",
+                boarding: "八幡坂橫向步行 7 分至山麓站 ➔ 搭空中纜車 3 分鐘登頂",
+                detail: "冬季登山車道全面封閉，纜車是唯一上山方式；15:45 前上山可同時拍到日落藍調與夜景。",
+                warning: "出發前先查函館山纜車官網確認未因強風停駛；山頂風極大務必戴毛帽手套。"
+              }
+            ]
+          },
+          {
+            fromIdx: 4, toIdx: 5, distanceKm: 1.4, defaultMode: "walk",
+            options: [
+              {
+                mode: "walk", durationMin: 15, fareJpy: 0, fareNote: "免費步行（已含纜車來回票）",
+                boarding: "搭纜車下山後，沿二十間坂步行下坡 10–12 分鐘至海灣區羊羊亭",
+                detail: "一路下坡直通海灣區，晚上沿途有冬季燈飾相伴。",
+                warning: "纜車下山排隊人潮多，建議預留 20 分鐘排隊；下坡路面易滑請小步慢行。"
+              },
+              {
+                mode: "taxi", durationMin: 5, fareJpy: 800, fareNote: "約 ¥700–900／車",
+                boarding: "纜車山麓站外搭乘計程車直達海灣區羊羊亭",
+                detail: "免走雪地下坡路，快速抵達餐廳開吃。",
+                warning: "若無排班車可用 GO App 呼叫。"
+              }
+            ]
+          }
+        ]
+      },
+      "4": {
+        planKey: "d4",
+        badge: "DAY 4 · 2027/1/11 (週一)",
+        title: "五稜郭星形雪堡、立待岬斷崖海景與摩周丸渡輪",
+        stops: [
+          { name: "Comfort Hotel 函館", time: "09:05", lat: 41.7728, lng: 140.7282, note: "吃完免費早餐步行至函館站前市電站。" },
+          { name: "五稜郭塔 ＆ 五稜郭公園", time: "09:30", lat: 41.7949, lng: 140.7541, note: "登塔俯瞰雪白星形要塞，中午吃味彩鹽拉麵本店（護臀墊備案採買）。" },
+          { name: "立待岬斷崖海景（或室內備案）", time: "13:30", lat: 41.7445, lng: 140.7225, note: "俯瞰津輕海峽壯闊白浪；若風雪大改走北方民族資料館。" },
+          { name: "青函連絡船紀念館 摩周丸", time: "15:30", lat: 41.7754, lng: 140.7235, note: "溫暖船艙參觀歷史駕駛室與通訊室（最後入館 16:00）。" },
+          { name: "函太郎迴轉壽司 ➔ 飯店整理行李", time: "17:30", lat: 41.7668, lng: 140.7185, note: "大啖在地現流海鮮壽司，回飯店打包行李準備明早退房換宿。" }
+        ],
+        legs: [
+          {
+            fromIdx: 0, toIdx: 1, distanceKm: 3.6, defaultMode: "train",
+            options: [
+              {
+                mode: "train", durationMin: 26, fareJpy: 600, fareNote: "建議買市電 1 日券 ¥600／人",
+                boarding: "函館站前搭市電（2 或 5 系統往湯之川）➔ 五稜郭公園前下車步行 10 分",
+                detail: "五稜郭塔門票 ¥1,000；午餐在塔旁「味彩本店」吃清澈豬骨鹽拉麵。",
+                warning: "若 Patrick 需補買專業滑雪護臀墊，吃完拉麵可往北步行 8 分鐘至 SPORTS DEPO 函館梁川店。"
+              },
+              {
+                mode: "taxi", durationMin: 12, fareJpy: 1400, fareNote: "約 ¥1,300–1,500／車",
+                boarding: "函館站前排班計程車直達五稜郭塔入口",
+                detail: "省去下車後再走 10 分鐘的路程，直接抵達塔底。",
+                warning: "回程前往立待岬時建議回市電站搭車較省錢。"
+              }
+            ]
+          },
+          {
+            fromIdx: 1, toIdx: 2, distanceKm: 6.4, defaultMode: "train",
+            options: [
+              {
+                mode: "train", durationMin: 43, fareJpy: 0, fareNote: "持市電 1 日券免費（單趟 ¥250）",
+                boarding: "五稜郭公園前搭市電（2 系統往谷地頭）至終點站 ➔ 步行上坡約 18 分鐘",
+                detail: "谷地頭為市電 2 系統終點站，下車後沿指示牌往海岬方向步行。",
+                warning: "高風險路段！冬季坡道常積雪結冰且無排班計程車，若風雪大請在「十字街」下車改走室內備案。",
+                path: [[41.7949, 140.7541], [41.7738, 140.7265], [41.7635, 140.7175], [41.7542, 140.7185], [41.7445, 140.7225]]
+              },
+              {
+                mode: "taxi", durationMin: 20, fareJpy: 2300, fareNote: "約 ¥2,100–2,500／車（含原地等候）",
+                boarding: "五稜郭搭計程車經海濱道路直達立待岬停車場，請司機原地等候 15 分鐘",
+                detail: "免走 18 分鐘結冰上坡路，拍照後原車直接載下山。",
+                warning: "立待岬現場叫不到回程車，務必請司機原地跳錶等候（等候費約 ¥1,000），切勿放司機走！",
+                path: [[41.7949, 140.7541], [41.7785, 140.7490], [41.7630, 140.7365], [41.7510, 140.7250], [41.7445, 140.7225]]
+              }
+            ]
+          },
+          {
+            fromIdx: 2, toIdx: 3, distanceKm: 3.8, defaultMode: "train",
+            options: [
+              {
+                mode: "train", durationMin: 33, fareJpy: 0, fareNote: "持市電 1 日券免費（單趟 ¥230）",
+                boarding: "步行回谷地頭搭市電至「函館站前」➔ 往海港步行 4 分鐘至摩周丸",
+                detail: "摩周丸冬季營業至 17:00（最後入館 16:00），船艙內有暖氣非常舒適。",
+                warning: "務必在 15:45 前抵達購票登船。"
+              }
+            ]
+          },
+          {
+            fromIdx: 3, toIdx: 4, distanceKm: 1.3, defaultMode: "train",
+            options: [
+              {
+                mode: "train", durationMin: 12, fareJpy: 0, fareNote: "持市電 1 日券免費（單趟 ¥210）",
+                boarding: "函館站前搭市電至「十字街」或「魚市場通」步行至函太郎海灣區店",
+                detail: "享用新鮮現握迴轉壽司，餐後散步或搭市電回 Comfort Hotel。",
+                warning: "今晚務必把大件行李整理好，明天早上 08:00 要先退房寄放行李。"
+              }
+            ]
+          }
+        ]
+      },
+      "5": {
+        isSplitDay: true,
+        badge: "DAY 5 · 2027/1/12 (週二)",
+        title: "分頭行動日（Patrick 滑雪 ✕ Emily 逛街）＋ 換宿 La Vista",
+        splits: {
+          patrick: {
+            planKey: "d5_patrick",
+            badge: "DAY 5 · 2027/1/12 (週二)｜🎿 Patrick 滑雪路線",
+            title: "Patrick：七飯滑雪公園暢滑粉雪 ➔ 領行李會合入住 La Vista",
+            stops: [
+              { name: "Comfort Hotel 函館（退房寄行李）", time: "08:00", lat: 41.7728, lng: 140.7282, note: "兩人退房後，將所有大件行李免費寄放飯店櫃檯。" },
+              { name: "新函館北斗站（或大沼公園站）", time: "08:55", lat: 41.9048, lng: 140.6484, note: "轉乘七飯滑雪場免費接駁巴士（北口 09:10 發車，免預約）。" },
+              { name: "函館七飯滑雪公園（Nanae Snow Park）", time: "09:40", lat: 41.9685, lng: 140.7252, note: "全日滑雪，午餐吃 PEAK CAFE 熱咖哩；務必搭 16:00 末班接駁車下山。" },
+              { name: "Comfort Hotel 函館（領行李會合）", time: "17:15", lat: 41.7728, lng: 140.7282, note: "與剛從昭和商圈搭計程車過來的 Emily 在飯店門口會合載行李。" },
+              { name: "La Vista 飯店 函館灣（入住泡湯）", time: "17:35", lat: 41.7656, lng: 140.7176, note: "辦理入住，晚上泡 13 樓頂樓港景露天風呂、吃免費冰棒與宵夜拉麵！" }
+            ],
+            legs: [
+              {
+                fromIdx: 0, toIdx: 1, distanceKm: 17.8, defaultMode: "train",
+                options: [
+                  {
+                    mode: "train", durationMin: 22, fareJpy: 440, fareNote: "約 ¥440–1,240／人（建議買紙本票）",
+                    boarding: "JR 函館站 08:30 左右搭 JR 至「新函館北斗站」（或搭特急至大沼公園站）",
+                    detail: "新函館北斗站北口 09:10 有雪場免費接駁巴士（大沼公園站為 09:30 / 10:45 發車）。",
+                    warning: "出發前請再次核對當季七飯滑雪場官網免費接駁時刻表。"
+                  }
+                ]
+              },
+              {
+                fromIdx: 1, toIdx: 2, distanceKm: 12.5, defaultMode: "bus",
+                options: [
+                  {
+                    mode: "bus", durationMin: 25, fareJpy: 0, fareNote: "雪場免費接駁巴士（免預約）",
+                    boarding: "新函館北斗站北口 09:10 發車 ➔ 直達七飯滑雪場山麓中心",
+                    detail: "現場可租借全套雪具、雪服與安全帽（手套建議戴 Day 1 買好的防水手套）。",
+                    warning: "回程末班免費接駁車為 16:00 發車！雪場周邊叫不到計程車，務必 15:30 前歸還雪具。"
+                  }
+                ]
+              },
+              {
+                fromIdx: 2, toIdx: 3, distanceKm: 30.3, defaultMode: "bus",
+                options: [
+                  {
+                    mode: "bus", durationMin: 65, fareJpy: 440, fareNote: "接駁車免費 + JR 回函館 ¥440",
+                    boarding: "16:00 雪場末班免費接駁車 ➔ 16:40 抵新函館北斗站轉 JR 回函館站",
+                    detail: "約 17:05–17:15 回到 Comfort Hotel 門口，與 Emily 的計程車會合把行李全數搬上車。",
+                    warning: "下山途中先在 LINE 告知 Emily 預計抵達函館站的時間。"
+                  }
+                ]
+              },
+              {
+                fromIdx: 3, toIdx: 4, distanceKm: 1.4, defaultMode: "taxi",
+                options: [
+                  {
+                    mode: "taxi", durationMin: 6, fareJpy: 900, fareNote: "由 Emily 昭和商圈計程車順路載過（段差約 ¥400）",
+                    boarding: "Comfort Hotel 門口搬上所有大行李箱 ➔ 原車直達 La Vista 函館灣",
+                    detail: "雪地免拖行李箱轉公車，直接開到 La Vista 飯店正門口卸貨。",
+                    warning: "辦理 La Vista 入住時需現場支付房費 ¥25,740 及入湯稅 ¥150/人。"
+                  }
+                ]
+              }
+            ]
+          },
+          emily: {
+            planKey: "d5_emily",
+            badge: "DAY 5 · 2027/1/12 (週二)｜🛍️ Emily 逛街血拼路線",
+            title: "Emily：五稜郭無印百貨 ➔ 昭和商圈 UNIQLO ➔ 載行李會合",
+            stops: [
+              { name: "Comfort Hotel 函館（退房寄行李）", time: "08:00", lat: 41.7728, lng: 140.7282, note: "退房寄放行李，隨身帶好護照（逛街退稅必備）。" },
+              { name: "五稜郭本町商圈（SHARE STAR / 丸井今井）", time: "10:00", lat: 41.7905, lng: 140.7518, note: "三層樓無印良品旗艦店、丸井今井百貨、LOFT 與人氣藥妝。" },
+              { name: "昭和 Town Plaza（UNIQLO / GU / 大超市）", time: "14:30", lat: 41.8165, lng: 140.7352, note: "郊區大型血拼商場，UNIQLO、GU、ABC-MART 與鶴羽藥妝。" },
+              { name: "Comfort Hotel 函館（接 Patrick 與行李）", time: "17:15", lat: 41.7728, lng: 140.7282, note: "請計程車司機先繞回 Comfort Hotel 載上 Patrick 與寄放的大行李箱。" },
+              { name: "La Vista 飯店 函館灣（入住泡湯）", time: "17:35", lat: 41.7656, lng: 140.7176, note: "戰利品與行李直達飯店，晚上泡頂樓港景露天溫泉！" }
+            ],
+            legs: [
+              {
+                fromIdx: 0, toIdx: 1, distanceKm: 3.3, defaultMode: "train",
+                options: [
+                  {
+                    mode: "train", durationMin: 18, fareJpy: 240, fareNote: "¥240／人（可刷西瓜卡）",
+                    boarding: "函館站前搭函館市電（2 或 5 系統）➔ 五稜郭公園前下車即達",
+                    detail: "午餐可順道吃五稜郭分店的幸運小丑漢堡（中華雞腿堡）或長谷川商店烤肉串便當。",
+                    warning: "同一店家當日消費滿 ¥5,000（未稅）記得主動出示護照辦理退稅並保留收據。"
+                  },
+                  {
+                    mode: "taxi", durationMin: 10, fareJpy: 1300, fareNote: "約 ¥1,200–1,400／車",
+                    boarding: "函館站前排班計程車直達 SHARE STAR 五稜郭門口",
+                    detail: "10:00 百貨開門準時抵達，省時省力。",
+                    warning: "可先請飯店櫃檯叫車。"
+                  }
+                ]
+              },
+              {
+                fromIdx: 1, toIdx: 2, distanceKm: 3.6, defaultMode: "taxi",
+                options: [
+                  {
+                    mode: "taxi", durationMin: 10, fareJpy: 1200, fareNote: "約 ¥1,100–1,300／車（強烈推薦）",
+                    boarding: "五稜郭路邊招車或用 GO App 叫計程車直達昭和 Town Plaza",
+                    detail: "昭和商圈沒有市電直達，提著五稜郭戰利品搭計程車只要 10 分鐘最輕鬆。",
+                    warning: "昭和 Town Plaza 範圍較大，請司機停在 UNIQLO／GU 棟前方即可。"
+                  },
+                  {
+                    mode: "bus", durationMin: 25, fareJpy: 260, fareNote: "¥260／人（可刷西瓜卡）",
+                    boarding: "五稜郭站牌搭乘函館巴士（如 16 / 33 系統）至昭和營業所／昭和方向",
+                    detail: "巴士班次較少且下車需步行，建議優先搭計程車。",
+                    warning: "雪地提大包小包搭公車較不便。"
+                  }
+                ]
+              },
+              {
+                fromIdx: 2, toIdx: 3, distanceKm: 5.2, defaultMode: "taxi",
+                options: [
+                  {
+                    mode: "taxi", durationMin: 15, fareJpy: 1900, fareNote: "約 ¥1,800–2,000／車",
+                    boarding: "用 GO App 叫計程車，先設停靠點「Comfort Hotel 函館」接 Patrick 與行李",
+                    detail: "在昭和商圈大馬路旁或藥妝店前用 GO App 叫車，3–5 分鐘即到。",
+                    warning: "出發前先確認 Patrick 已回到 Comfort Hotel 門口等車。"
+                  }
+                ]
+              },
+              {
+                fromIdx: 3, toIdx: 4, distanceKm: 1.4, defaultMode: "taxi",
+                options: [
+                  {
+                    mode: "taxi", durationMin: 6, fareJpy: 500, fareNote: "原車跳錶續開（全程合計約 ¥2,400）",
+                    boarding: "Comfort Hotel 搬上所有行李箱 ➔ 原車直達 La Vista 函館灣",
+                    detail: "一車把戰利品、大行李箱與兩人都直接送到新飯店門口，完美會合！",
+                    warning: "下車前檢查戰利品提袋是否全部拿齊。"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "6": {
+        planKey: "d6",
+        badge: "DAY 6 · 2027/1/13 (週三)",
+        title: "La Vista 海鮮早餐、金森紅磚倉庫最後掃貨與返台",
+        stops: [
+          { name: "La Vista 飯店 函館灣（早餐＆退房）", time: "08:00", lat: 41.7656, lng: 140.7176, note: "享用最強鮭魚卵勝手丼早餐、泡晨湯，退房後行李免費寄放櫃檯。" },
+          { name: "金森紅磚倉庫群（伴手禮最後採買）", time: "10:00", lat: 41.7664, lng: 140.7164, note: "步行 2 分鐘即達，買起司蛋糕、六花亭、北菓樓與參觀海上神社。" },
+          { name: "La Vista 飯店 函館灣（領行李裝箱）", time: "14:40", lat: 41.7656, lng: 140.7176, note: "回飯店領取寄放行李，將伴手禮與需冷藏乳製品裝入托運行李箱。" },
+          { name: "函館機場（HKD）退稅申報＆報到", time: "15:30", lat: 41.7700, lng: 140.8222, note: "先辦出境退稅申報再托運行李，搭乘 18:00 星宇 JX861 返抵桃園（21:40）。" }
+        ],
+        legs: [
+          {
+            fromIdx: 0, toIdx: 1, distanceKm: 0.2, defaultMode: "walk",
+            options: [
+              {
+                mode: "walk", durationMin: 2, fareJpy: 0, fareNote: "免費步行",
+                boarding: "走出 La Vista 飯店正門過馬路即達金森紅磚倉庫群",
+                detail: "營業時間 09:30–19:00，BAY 函館、金森洋物館與歷史廣場連成一片，買重物還能先拿回飯店放。",
+                warning: "SNAFFLE'S 起司蛋糕等需冷藏甜點請店員附保冷劑，務必放入托運行李箱（不可隨身帶上機）。"
+              }
+            ]
+          },
+          {
+            fromIdx: 1, toIdx: 2, distanceKm: 0.2, defaultMode: "walk",
+            options: [
+              {
+                mode: "walk", durationMin: 2, fareJpy: 0, fareNote: "免費步行",
+                boarding: "採買完畢步行 2 分鐘回 La Vista 櫃檯領取寄放行李",
+                detail: "在飯店大廳角落把伴手禮與退稅商品整理妥當，保留所有退稅收據隨身攜帶。",
+                warning: "退稅商品在海關查驗前請勿拆封使用。"
+              }
+            ]
+          },
+          {
+            fromIdx: 2, toIdx: 3, distanceKm: 9.4, defaultMode: "taxi",
+            options: [
+              {
+                mode: "taxi", durationMin: 22, fareJpy: 3800, fareNote: "約 ¥3,500–4,200／車（強烈推薦）",
+                boarding: "15:00 請 La Vista 櫃檯代叫計程車經內陸幹道直達函館機場國際線航廈",
+                detail: "免拖戰利品與行李箱走去公車站牌，15:25 前即可抵達機場，從容辦理 2026/11 新制機場退稅申報。",
+                warning: "機場退稅新制需「先用海關端末／VJW 申報、再托運行李」，務必最晚 15:30 抵達機場！",
+                path: [[41.7656, 140.7176], [41.7765, 140.7390], [41.7825, 140.7680], [41.7785, 140.7995], [41.7700, 140.8222]]
+              },
+              {
+                mode: "bus", durationMin: 35, fareJpy: 700, fareNote: "¥700／人（可刷西瓜卡）",
+                boarding: "步行 3 分鐘至「BAY AREA」站牌搭乘 14:30 帝產巴士沿海岸線往函館機場",
+                detail: "若搭巴士建議提早於 14:30 上車（約 15:05 抵機場），避免 15:00 班次太趕。",
+                warning: "BAY AREA 站牌下午班次較疏，請務必提早於 14:20 前抵達站牌排隊。",
+                path: [[41.7656, 140.7176], [41.7728, 140.7282], [41.7652, 140.7375], [41.7662, 140.7610], [41.7732, 140.7935], [41.7700, 140.8222]]
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. FOOD DIRECTORY & CHECKLIST DATA
+    // =========================================================================
+    const foodData = [
+      { category: "seafood", catLabel: "海鮮・丼飯", name: "きくよ食堂（Kikuyo Shokudo）", area: "函館朝市", desc: "朝市元祖海鮮丼，招牌「巴丼」（海膽、鮭魚卵、干貝三色丼）。", query: "Kikuyo Shokudo Hakodate Asaichi" },
+      { category: "seafood", catLabel: "海鮮・丼飯", name: "茶夢 Chamu", area: "函館朝市", desc: "朝市超人氣海鮮丼與巴丼排隊名店，附贈多道小菜。", query: "Chamu Hakodate Asaichi" },
+      { category: "seafood", catLabel: "海鮮・丼飯", name: "うにむらかみ（村上海膽）", area: "函館駅前／機場", desc: "海膽加工廠直營專門店，無添加明礬生海膽丼鮮甜濃郁。", query: "Uni Murakami Hakodate Ekimae" },
+      { category: "seafood", catLabel: "海鮮・丼飯", name: "一花亭 たびじ", area: "函館朝市", desc: "活いか踊り丼（現釣活烏賊跳舞丼）名物，烏賊腳還會動。", query: "Ikkatei Tabiji Hakodate" },
+      { category: "ramen", catLabel: "拉麵・洋食", name: "Soup Curry Begirama", area: "函館駅前（松風町）", desc: "Day 1 晚餐首選！站前人氣湯咖哩，濃郁辛香高湯配烤雞腿與鮮甜蔬菜。", query: "Soup Curry Begirama Hakodate" },
+      { category: "ramen", catLabel: "拉麵・洋食", name: "味彩 あじさい 本店", area: "五稜郭塔旁", desc: "Day 4 午餐首選！函館鹽拉麵元祖，清澈豬骨鹽湯暖身首選。", query: "Ajisai Main Store Goryokaku Hakodate" },
+      { category: "ramen", catLabel: "拉麵・洋食", name: "五島軒 本店", area: "末廣町（元町山麓）", desc: "創業超過百年的明治洋食名店，招牌英式咖哩飯經典必吃。", query: "Gotoken Main Store Hakodate" },
+      { category: "sushi", catLabel: "壽司・燒肉・鍋物", name: "阿佐利 あさり 本店", area: "寶來町", desc: "Day 2 晚餐推薦！百年壽喜燒老店，北海道和牛配溫泉蛋（需預約），一樓可買現炸肉餅。", query: "Asari Honten Sukiyaki Hakodate" },
+      { category: "sushi", catLabel: "壽司・燒肉・鍋物", name: "羊羊亭（Youtei）", area: "海灣區（Bay Area）", desc: "Day 3 晚餐推薦！鮮嫩無腥味北海道生羔羊肉成吉思汗烤肉。", query: "Youtei Genghis Khan Hakodate" },
+      { category: "sushi", catLabel: "壽司・燒肉・鍋物", name: "函太郎迴轉壽司", area: "海灣區／宇賀浦本店", desc: "Day 4 晚餐推薦！在地現流海鮮迴轉壽司，CP 值高、觀光客與當地人都愛。", query: "Kantaro Sushi Hakodate Bay" },
+      { category: "fastfood", catLabel: "速食・便當", name: "Lucky Pierrot 幸運小丑漢堡", area: "市內多家分店", desc: "函館限定靈魂速食，必點連續多年冠軍「中華雞腿堡」。", query: "Lucky Pierrot Bay Area Hakodate" },
+      { category: "fastfood", catLabel: "速食・便當", name: "Hasegawa Store 長谷川商店", area: "海灣區／五稜郭", desc: "函館人靈魂便當「やきとり弁当」，現烤豬肉串鋪在海苔飯上。", query: "Hasegawa Store Bay Area Hakodate" },
+      { category: "sweet", catLabel: "甜點・伴手禮", name: "SNAFFLE'S スナッフルス", area: "金森倉庫／函館站", desc: "函館代表甜點，入口即化「輕乳酪起司蛋糕（チーズオムレット）」。", query: "Snaffles Kanemori Red Brick Warehouse" },
+      { category: "sweet", catLabel: "甜點・伴手禮", name: "Petite Merveille", area: "金森倉庫・灣區", desc: "招牌「メルチーズ」一口半熟起司蛋糕與南瓜布丁。", query: "Petite Merveille Hakodate Bay" },
+      { category: "sweet", catLabel: "甜點・伴手禮", name: "六花亭 ＆ 北菓樓", area: "金森倉庫／五稜郭", desc: "北海道代表伴手禮，蘭姆葡萄奶油夾心餅乾、妖精之森年輪蛋糕。", query: "Rokkatei Goryokaku Hakodate" },
+      { category: "sweet", catLabel: "甜點・伴手禮", name: "沼之家（Numa No Ya）", area: "大沼公園站旁", desc: "Day 2 必買百年名物「大沼だんご」（醬油＋紅豆雙色糰子）。", query: "Numa No Ya Onuma Park" }
+    ];
+
+    const checklistDefaults = [
+      { id: "c1", text: "送出 Booking.com Comfort Hotel 函館訂單（確認 1/3 扣款與 1/6 前免費取消）" },
+      { id: "c2", text: "送出官網 La Vista 飯店 函館灣訂單（¥25,740 現地付款）" },
+      { id: "c3", text: "手機下載 GO 與 Uber 計程車 App 並完成台灣信用卡綁定驗證" },
+      { id: "c4", text: "準備實體 Suica / ICOCA 或將西瓜卡加入 Apple Pay 並儲值" },
+      { id: "c5", text: "預約 Day 2 晚餐百年壽喜燒「阿佐利 あさり 本店」" },
+      { id: "c6", text: "核對 2027/1 季「函館七飯滑雪公園」免費接駁巴士最新時刻表" },
+      { id: "c7", text: "Day 1 晚上在 JR 函館站買好 Day 2 大沼公園來回指定席紙本票" },
+      { id: "c8", text: "Day 1 站前買齊防水保暖手套與防滑鞋套（大沼冰釣與雪坡必備）" },
+      { id: "c9", text: "隨身準備一條小毛巾（Day 2 泡湯之川免費足湯擦腳用）" },
+      { id: "c10", text: "確認護照蓋妥入境章，購物滿 ¥5,000（未稅）保留收據於機場先申報再托運" }
+    ];
+
+    // =========================================================================
+    // 4. INTERACTIVE MAP STATE & KEYLESS TILE ENGINE (LEAFLET + OSM + SVG BACKUP)
+    // =========================================================================
+    let mapInstance = null;
+    let mapLayerGroup = null;
+    let activeTileLayer = null;
+    let currentTileProviderIndex = 0;
+    let tileErrorCount = 0;
+    let showTransitDetailsInOverview = true;
+    let activeMapDay = "1";
+    let activeDay5Split = "patrick";
+    const selectedLegModes = {};
+
+    const keylessTileProviders = [
+      {
+        name: "CartoDB 清晰底圖",
+        url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+        options: {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+          subdomains: "abcd",
+          maxZoom: 19
+        }
+      },
+      {
+        name: "日本國土地理院地圖",
+        url: "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
+        options: {
+          attribution: '&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院 (GSI Japan)</a>',
+          maxZoom: 18
+        }
+      },
+      {
+        name: "Esri 街道底圖",
+        url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+        options: {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 18
+        }
+      }
+    ];
+
+    function getActivePlanObject() {
+      const raw = dailyRoutePlans[activeMapDay];
+      if (!raw) return dailyRoutePlans["1"];
+      if (raw.isSplitDay) {
+        return raw.splits[activeDay5Split] || raw.splits.patrick;
+      }
+      return raw;
+    }
+
+    function getSelectedModeForLeg(planKey, legIdx, legObj) {
+      const key = `${planKey}_${legIdx}`;
+      if (selectedLegModes[key]) return selectedLegModes[key];
+      return legObj.defaultMode;
+    }
+
+    function applyKeylessTileLayer(providerIndex) {
+      if (!mapInstance || typeof L === "undefined") return;
+      if (activeTileLayer) {
+        mapInstance.removeLayer(activeTileLayer);
+      }
+      tileErrorCount = 0;
+      const provider = keylessTileProviders[providerIndex % keylessTileProviders.length];
+      const labelEl = document.getElementById("mapSourceLabel");
+      if (labelEl) labelEl.textContent = provider.name;
+
+      activeTileLayer = L.tileLayer(provider.url, provider.options);
+
+      activeTileLayer.on("tileerror", () => {
+        tileErrorCount++;
+        if (tileErrorCount >= 4) {
+          if (currentTileProviderIndex < keylessTileProviders.length - 1) {
+            currentTileProviderIndex++;
+            applyKeylessTileLayer(currentTileProviderIndex);
+          } else {
+            document.getElementById("schematicMapOverlay").classList.remove("hidden");
+            if (labelEl) labelEl.textContent = "離線幾何路線圖";
+          }
+        }
+      });
+
+      activeTileLayer.addTo(mapInstance);
+    }
+
+    function initLeafletMap() {
+      if (typeof L === "undefined") {
+        document.getElementById("schematicMapOverlay").classList.remove("hidden");
+        const labelEl = document.getElementById("mapSourceLabel");
+        if (labelEl) labelEl.textContent = "離線幾何路線圖";
+        return;
+      }
+
+      mapInstance = L.map("hakodateMap", {
+        zoomControl: true,
+        scrollWheelZoom: true
+      }).setView([41.7731, 140.7285], 13);
+
+      applyKeylessTileLayer(0);
+      mapLayerGroup = L.layerGroup().addTo(mapInstance);
+
+      window.addEventListener("resize", () => {
+        if (mapInstance) {
+          mapInstance.invalidateSize();
+        }
+      });
+    }
+
+    function renderSchematicFallback(plan) {
+      const svg = document.getElementById("schematicSvg");
+      if (!svg) return;
+      const lats = plan.stops.map(s => s.lat);
+      const lngs = plan.stops.map(s => s.lng);
+      const minLat = Math.min(...lats);
+      const maxLat = Math.max(...lats);
+      const minLng = Math.min(...lngs);
+      const maxLng = Math.max(...lngs);
+      const padLat = Math.max((maxLat - minLat) * 0.22, 0.004);
+      const padLng = Math.max((maxLng - minLng) * 0.22, 0.006);
+
+      const project = (lat, lng) => {
+        const x = 60 + ((lng - (minLng - padLng)) / ((maxLng + padLng) - (minLng - padLng))) * 480;
+        const y = 300 - ((lat - (minLat - padLat)) / ((maxLat + padLat) - (minLat - padLat))) * 240;
+        return { x: Math.round(x), y: Math.round(y) };
+      };
+
+      const pts = plan.stops.map(s => project(s.lat, s.lng));
+      let svgHtml = "";
+
+      plan.legs.forEach((leg, idx) => {
+        const p1 = pts[leg.fromIdx];
+        const p2 = pts[leg.toIdx];
+        const chosenMode = getSelectedModeForLeg(plan.planKey, idx, leg);
+        const opt = leg.options.find(o => o.mode === chosenMode) || leg.options[0];
+        const st = modeStyles[opt.mode] || modeStyles.walk;
+
+        let pathPts = [p1, p2];
+        if (opt.path && opt.path.length >= 2) {
+          pathPts = opt.path.map(coord => project(coord[0], coord[1]));
+        }
+        const pointsStr = pathPts.map(pt => `${pt.x},${pt.y}`).join(" ");
+        const midPt = pathPts[Math.floor(pathPts.length / 2)];
+        const mx = midPt.x;
+        const my = midPt.y - 10;
+
+        svgHtml += `
+          <polyline points="${pointsStr}" fill="none"
+            stroke="${st.color}" stroke-width="4" ${st.dashArray ? `stroke-dasharray="${st.dashArray}"` : ""} stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="${mx - 38}" y="${my - 11}" width="76" height="20" rx="10" fill="${st.badgeBg}" stroke="#fff" stroke-width="1.5" />
+          <text x="${mx}" y="${my + 3}" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">${st.label.slice(0, 3)} ${opt.durationMin}分</text>
+        `;
+      });
+
+      plan.stops.forEach((stop, i) => {
+        const p = pts[i];
+        const fill = i === 0 ? "#0284C7" : i === plan.stops.length - 1 ? "#BE123C" : "#0F172A";
+        svgHtml += `
+          <circle cx="${p.x}" cy="${p.y}" r="13" fill="${fill}" stroke="#fff" stroke-width="2.5" />
+          <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">${i + 1}</text>
+          <text x="${p.x}" y="${p.y + 26}" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="bold">${stop.name.split("（")[0]}</text>
+        `;
+      });
+
+      svg.innerHTML = svgHtml;
+    }
+
+    function renderDailyMapAndControls(shouldFitBounds = true) {
+      const plan = getActivePlanObject();
+      renderSchematicFallback(plan);
+
+      document.getElementById("mapDayBadge").textContent = plan.badge;
+      document.getElementById("mapDayTitle").textContent = plan.title;
+
+      const splitCtrl = document.getElementById("day5SplitControl");
+      if (activeMapDay === "5") {
+        splitCtrl.classList.remove("hidden");
+        splitCtrl.classList.add("flex");
+      } else {
+        splitCtrl.classList.add("hidden");
+        splitCtrl.classList.remove("flex");
+      }
+
+      const origin = `${plan.stops[0].lat},${plan.stops[0].lng}`;
+      const destination = `${plan.stops[plan.stops.length - 1].lat},${plan.stops[plan.stops.length - 1].lng}`;
+      const waypoints = plan.stops
+        .slice(1, -1)
+        .map(s => `${s.lat},${s.lng}`)
+        .join("|");
+      const gmapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}${waypoints ? `&waypoints=${encodeURIComponent(waypoints)}` : ""}&travelmode=transit`;
+      document.getElementById("openFullGoogleMapsBtn").href = gmapsUrl;
+
+      if (mapLayerGroup) {
+        mapLayerGroup.clearLayers();
+      }
+      const boundsCoords = [];
+
+      let totalDuration = 0;
+      let totalCostJpy = 0;
+      let totalDistanceKm = 0;
+
+      plan.legs.forEach((leg, legIdx) => {
+        const fromStop = plan.stops[leg.fromIdx];
+        const toStop = plan.stops[leg.toIdx];
+        const chosenMode = getSelectedModeForLeg(plan.planKey, legIdx, leg);
+        const chosenOption = leg.options.find(o => o.mode === chosenMode) || leg.options[0];
+        const style = modeStyles[chosenOption.mode] || modeStyles.walk;
+
+        totalDuration += chosenOption.durationMin;
+        totalCostJpy += chosenOption.fareJpy;
+        totalDistanceKm += leg.distanceKm;
+
+        if (mapInstance && mapLayerGroup && typeof L !== "undefined") {
+          let routeCoords = null;
+          if (chosenOption.path && chosenOption.path.length >= 2) {
+            routeCoords = chosenOption.path;
+          } else {
+            const lat1 = fromStop.lat;
+            const lng1 = fromStop.lng;
+            const lat2 = toStop.lat;
+            const lng2 = toStop.lng;
+            const curveSign = chosenOption.mode === "taxi" ? -0.08 : 0.06;
+            const midLat = (lat1 + lat2) / 2 + (lng2 - lng1) * curveSign;
+            const midLng = (lng1 + lng2) / 2 - (lat2 - lat1) * curveSign;
+            routeCoords = [
+              [lat1, lng1],
+              [midLat, midLng],
+              [lat2, lng2]
+            ];
+          }
+
+          const midCoord = routeCoords[Math.floor(routeCoords.length / 2)];
+
+          const polyline = L.polyline(routeCoords, {
+            color: style.color,
+            weight: 5,
+            opacity: 0.92,
+            dashArray: style.dashArray
+          }).addTo(mapLayerGroup);
+
+          polyline.bindPopup(`
+            <div class="text-xs space-y-1 max-w-[230px]">
+              <div class="font-bold text-harbor">${leg.fromIdx + 1}. ${fromStop.name} ➔ ${leg.toIdx + 1}. ${toStop.name}</div>
+              <div class="inline-block px-2 py-0.5 rounded text-white font-bold" style="background:${style.color}">
+                ${style.label}｜約 ${chosenOption.durationMin} 分鐘
+              </div>
+              <div class="text-slate-600">${chosenOption.boarding}</div>
+              <div class="font-mono font-bold text-amber-700">${chosenOption.fareNote}</div>
+            </div>
+          `);
+
+          const badgeIcon = L.divIcon({
+            className: "custom-pin-wrapper",
+            html: `<div class="route-mid-badge" style="background:${style.badgeBg};color:${style.badgeText};">
+                    <i class="fa-solid ${style.icon}"></i>
+                    <span>${chosenOption.durationMin}分</span>
+                  </div>`,
+            iconSize: [74, 24],
+            iconAnchor: [37, 12]
+          });
+
+          const midMarker = L.marker(midCoord, { icon: badgeIcon }).addTo(mapLayerGroup);
+          midMarker.on("click", () => {
+            const cardEl = document.getElementById(`leg-card-${legIdx}`);
+            if (cardEl) {
+              cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+              cardEl.classList.add("ring-2", "ring-ice-600");
+              setTimeout(() => cardEl.classList.remove("ring-2", "ring-ice-600"), 1400);
+            }
+          });
+        }
+      });
+
+      plan.stops.forEach((stop, idx) => {
+        boundsCoords.push([stop.lat, stop.lng]);
+        if (mapInstance && mapLayerGroup && typeof L !== "undefined") {
+          const isFirst = idx === 0;
+          const isLast = idx === plan.stops.length - 1;
+          const pinClass = isFirst ? "start-pin" : isLast ? "end-pin" : "";
+
+          const pinIcon = L.divIcon({
+            className: "custom-pin-wrapper",
+            html: `<div class="pin-badge ${pinClass}">${idx + 1}</div>`,
+            iconSize: [30, 30],
+            iconAnchor: [15, 15],
+            popupAnchor: [0, -14]
+          });
+
+          const singleStopGmap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.name + " Hakodate")}`;
+          const marker = L.marker([stop.lat, stop.lng], { icon: pinIcon }).addTo(mapLayerGroup);
+          marker.bindPopup(`
+            <div class="text-xs space-y-1.5 max-w-[240px]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-harbor text-white font-mono font-bold">STOP ${idx + 1}</span>
+                <span class="font-mono font-bold text-ice-700">${stop.time}</span>
+              </div>
+              <div class="font-bold text-sm text-harbor">${stop.name}</div>
+              <p class="text-slate-600 leading-relaxed">${stop.note}</p>
+              <a href="${singleStopGmap}" target="_blank" rel="noopener"
+                class="inline-flex items-center gap-1 font-bold text-ice-600 hover:underline pt-1">
+                <i class="fa-solid fa-location-dot"></i> 開啟單點 Google 地圖
+              </a>
+            </div>
+          `);
+        }
+      });
+
+      if (mapInstance && shouldFitBounds && boundsCoords.length > 0 && typeof L !== "undefined") {
+        mapInstance.invalidateSize();
+        const bounds = L.latLngBounds(boundsCoords);
+        mapInstance.fitBounds(bounds, { padding: [45, 45], maxZoom: 15 });
+      }
+
+      const approxTwd = Math.round(totalCostJpy * 0.205);
+      document.getElementById("totalDurationDisplay").textContent = `約 ${totalDuration} 分鐘`;
+      document.getElementById("totalCostDisplay").textContent = `¥${totalCostJpy.toLocaleString()}`;
+      document.getElementById("totalCostTwdDisplay").textContent = `約 NT$${approxTwd.toLocaleString()} (依所選方案累計)`;
+      document.getElementById("totalDistanceDisplay").textContent = `${totalDistanceKm.toFixed(1)} km`;
+      document.getElementById("totalStopsDisplay").textContent = `共 ${plan.stops.length} 個停靠站點・${plan.legs.length} 段移動`;
+
+      const legsContainer = document.getElementById("routeLegsPanel");
+      legsContainer.innerHTML = plan.legs.map((leg, legIdx) => {
+        const fromStop = plan.stops[leg.fromIdx];
+        const toStop = plan.stops[leg.toIdx];
+        const chosenMode = getSelectedModeForLeg(plan.planKey, legIdx, leg);
+        const chosenOption = leg.options.find(o => o.mode === chosenMode) || leg.options[0];
+        const style = modeStyles[chosenOption.mode] || modeStyles.walk;
+
+        const modeButtonsHtml = leg.options.map(opt => {
+          const optStyle = modeStyles[opt.mode] || modeStyles.walk;
+          const isSelected = opt.mode === chosenOption.mode;
+          return `
+            <button type="button"
+              data-leg="${legIdx}"
+              data-mode="${opt.mode}"
+              class="leg-mode-btn px-2.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
+                isSelected
+                  ? "text-white shadow-xs border-transparent"
+                  : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+              }"
+              style="${isSelected ? `background-color:${optStyle.color};` : ""}">
+              <i class="fa-solid ${optStyle.icon}"></i>
+              <span>${optStyle.label}</span>
+              <span class="font-mono text-[11px] opacity-90">(${opt.durationMin}分)</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div id="leg-card-${legIdx}" class="bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-xs transition duration-200">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
+              <div class="space-y-1">
+                <div class="flex items-center gap-1.5 text-[11px] font-mono font-bold text-slate-400">
+                  <span>LEG ${legIdx + 1}</span>
+                  <span>•</span>
+                  <span>距離約 ${leg.distanceKm} km</span>
+                </div>
+                <div class="font-bold text-sm sm:text-base text-harbor leading-snug">
+                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-harbor text-white text-[11px] font-mono mr-1">${leg.fromIdx + 1}</span>
+                  ${fromStop.name}
+                  <i class="fa-solid fa-arrow-right text-slate-400 mx-1 text-xs"></i>
+                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-crimson text-white text-[11px] font-mono mr-1">${leg.toIdx + 1}</span>
+                  ${toStop.name}
+                </div>
+              </div>
+
+              <button type="button" data-leg-zoom="${legIdx}"
+                class="zoom-leg-btn shrink-0 px-2.5 py-1.5 rounded-xl bg-ice-50 hover:bg-ice-100 text-ice-700 text-xs font-bold transition flex items-center gap-1"
+                title="在地圖上聚焦此路段">
+                <i class="fa-solid fa-crosshairs"></i> 定位
+              </button>
+            </div>
+
+            <div class="mt-3">
+              <div class="text-[11px] font-bold text-slate-500 mb-1.5">切換此段交通工具（路線與時間同步更新）：</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${modeButtonsHtml}
+              </div>
+            </div>
+
+            <div class="mt-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 font-bold text-white px-2.5 py-0.5 rounded-lg" style="background:${style.color}">
+                  <i class="fa-solid ${style.icon}"></i> ${style.label}・預估 ${chosenOption.durationMin} 分鐘
+                </span>
+                <span class="font-mono font-bold text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-lg">
+                  ${chosenOption.fareNote}
+                </span>
+              </div>
+
+              <div class="text-harbor font-semibold leading-relaxed pt-1">
+                <i class="fa-solid fa-sign-hanging text-ice-600 mr-1"></i> ${chosenOption.boarding}
+              </div>
+              <p class="text-slate-600 leading-relaxed">
+                ${chosenOption.detail}
+              </p>
+              <div class="rounded-xl bg-amber-50 border border-amber-200/80 p-2.5 text-amber-950 leading-relaxed">
+                <strong>注意事項：</strong>${chosenOption.warning}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".leg-mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const legIdx = parseInt(btn.getAttribute("data-leg"), 10);
+          const mode = btn.getAttribute("data-mode");
+          selectedLegModes[`${plan.planKey}_${legIdx}`] = mode;
+          renderDailyMapAndControls(false);
+        });
+      });
+
+      document.querySelectorAll(".zoom-leg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!mapInstance || typeof L === "undefined") return;
+          const legIdx = parseInt(btn.getAttribute("data-leg-zoom"), 10);
+          const leg = plan.legs[legIdx];
+          const chosenMode = getSelectedModeForLeg(plan.planKey, legIdx, leg);
+          const chosenOpt = leg.options.find(o => o.mode === chosenMode) || leg.options[0];
+          const s1 = plan.stops[leg.fromIdx];
+          const s2 = plan.stops[leg.toIdx];
+          const segCoords = (chosenOpt.path && chosenOpt.path.length >= 2)
+            ? chosenOpt.path
+            : [[s1.lat, s1.lng], [s2.lat, s2.lng]];
+          const segBounds = L.latLngBounds(segCoords);
+          mapInstance.fitBounds(segBounds, { padding: [60, 60], maxZoom: 16 });
+        });
+      });
+    }
+
+    // =========================================================================
+    // 5. FULL 6-DAY OVERVIEW, FOOD DIRECTORY & CHECKLIST RENDERERS
+    // =========================================================================
+    function renderFullOverview(filterDay = "all") {
+      const container = document.getElementById("fullOverviewContainer");
+      if (!container) return;
+
+      const dayKeys = filterDay === "all" ? ["1", "2", "3", "4", "5", "6"] : [String(filterDay)];
+
+      const renderSinglePlanBlock = (plan, dayNum, splitTag = "") => {
+        const stopsHtml = plan.stops.map((stop, idx) => {
+          const leg = plan.legs.find(l => l.fromIdx === idx);
+          let transitHtml = "";
+          if (leg && showTransitDetailsInOverview) {
+            const chosenMode = getSelectedModeForLeg(plan.planKey, plan.legs.indexOf(leg), leg);
+            const opt = leg.options.find(o => o.mode === chosenMode) || leg.options[0];
+            const st = modeStyles[opt.mode] || modeStyles.walk;
+            transitHtml = `
+              <div class="ml-3.5 pl-5 py-2.5 border-l-2 border-dashed border-slate-300 text-xs space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-white font-bold" style="background:${st.color}">
+                    <i class="fa-solid ${st.icon}"></i> ${st.label}・約 ${opt.durationMin} 分鐘
+                  </span>
+                  <span class="font-mono font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">${opt.fareNote}</span>
+                  ${leg.options.length > 1 ? `<span class="text-[11px] text-ice-700 font-semibold">（可切換 ${leg.options.length} 種交通工具）</span>` : ""}
+                </div>
+                <div class="text-slate-700 font-medium">${opt.boarding}</div>
+                <div class="text-amber-900 bg-amber-50/80 rounded-lg px-2.5 py-1.5 border border-amber-200/60">
+                  <strong>提醒：</strong>${opt.warning}
+                </div>
+              </div>
+            `;
+          }
+
+          const gmapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.name + " Hakodate")}`;
+          return `
+            <div>
+              <div class="flex items-start gap-3">
+                <div class="w-7 h-7 rounded-full ${idx === 0 ? "bg-ice-600" : idx === plan.stops.length - 1 ? "bg-crimson" : "bg-harbor"} text-white text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  ${idx + 1}
+                </div>
+                <div class="flex-1 bg-slate-50 rounded-2xl border border-slate-200/80 p-3.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-ice-700">${stop.time}</span>
+                      <h4 class="font-bold text-sm sm:text-base text-harbor">${stop.name}</h4>
+                    </div>
+                    <a href="${gmapLink}" target="_blank" rel="noopener"
+                      class="text-xs font-semibold text-ice-600 hover:underline flex items-center gap-1">
+                      <i class="fa-solid fa-location-dot"></i> 地圖
+                    </a>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${stop.note}</p>
+                </div>
+              </div>
+              ${transitHtml}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+              <div>
+                <span class="text-xs font-mono font-bold text-ice-600">${plan.badge}</span>
+                <h3 class="text-lg sm:text-xl font-black text-harbor mt-0.5">${plan.title}</h3>
+              </div>
+              <button type="button" data-jump-day="${dayNum}" data-jump-split="${splitTag}"
+                class="jump-to-map-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-harbor text-white hover:bg-slate-800 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-map-location-dot text-sky-300"></i> 在互動地圖查看並切換交通
+              </button>
+            </div>
+            <div class="space-y-1.5">
+              ${stopsHtml}
+            </div>
+          </div>
+        `;
+      };
+
+      container.innerHTML = dayKeys.map(dayKey => {
+        const raw = dailyRoutePlans[dayKey];
+        if (!raw) return "";
+        if (raw.isSplitDay) {
+          return `
+            <div class="space-y-4">
+              ${renderSinglePlanBlock(raw.splits.patrick, dayKey, "patrick")}
+              ${renderSinglePlanBlock(raw.splits.emily, dayKey, "emily")}
+            </div>
+          `;
+        }
+        return renderSinglePlanBlock(raw, dayKey, "");
+      }).join("");
+
+      document.querySelectorAll(".jump-to-map-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetDay = btn.getAttribute("data-jump-day");
+          const targetSplit = btn.getAttribute("data-jump-split");
+          activeMapDay = targetDay;
+          if (targetSplit) activeDay5Split = targetSplit;
+          updateMapDayTabStyles();
+          updateDay5SplitButtonStyles();
+          switchMainView("map");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderFoodGrid(category = "all") {
+      const grid = document.getElementById("foodGrid");
+      if (!grid) return;
+      const items = category === "all" ? foodData : foodData.filter(f => f.category === category);
+
+      grid.innerHTML = items.map(item => {
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query)}`;
+        return `
+          <a href="${gmapUrl}" target="_blank" rel="noopener"
+            class="group bg-white rounded-2xl border border-slate-200/90 p-4 hover:border-lantern-600 hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-lantern-50 text-lantern-800 border border-amber-200 text-[11px] font-bold">${item.catLabel}</span>
+                <span class="text-[11px] text-slate-400 flex items-center gap-1">
+                  <i class="fa-solid fa-location-dot text-lantern-600"></i> ${item.area}
+                </span>
+              </div>
+              <h3 class="font-bold text-base text-harbor group-hover:text-lantern-700 transition">${item.name}</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.desc}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 text-xs font-bold text-ice-600 flex items-center justify-between">
+              <span>Google Maps 導航</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    function loadChecklistState() {
+      try {
+        const saved = localStorage.getItem("hakodate_2027_checklist");
+        return saved ? JSON.parse(saved) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveChecklistState(state) {
+      try {
+        localStorage.setItem("hakodate_2027_checklist", JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage restrictions in sandboxed iframes
+      }
+    }
+
+    function renderChecklist() {
+      const listEl = document.getElementById("checklistItems");
+      const progressEl = document.getElementById("checklistProgress");
+      if (!listEl) return;
+
+      const state = loadChecklistState();
+      const doneCount = checklistDefaults.filter(item => state[item.id]).length;
+      if (progressEl) {
+        progressEl.textContent = `${doneCount} / ${checklistDefaults.length} 完成`;
+      }
+
+      listEl.innerHTML = checklistDefaults.map(item => {
+        const checked = !!state[item.id];
+        return `
+          <label class="flex items-start gap-2.5 p-3 rounded-2xl border cursor-pointer transition ${
+            checked ? "bg-emerald-50/70 border-emerald-200 text-slate-500 line-through" : "bg-slate-50 border-slate-200 text-harbor hover:border-ice-600"
+          }">
+            <input type="checkbox" data-check-id="${item.id}" ${checked ? "checked" : ""}
+              class="checklist-checkbox mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 shrink-0" />
+            <span class="text-xs leading-relaxed font-medium">${item.text}</span>
+          </label>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".checklist-checkbox").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const id = cb.getAttribute("data-check-id");
+          const nextState = loadChecklistState();
+          nextState[id] = cb.checked;
+          saveChecklistState(nextState);
+          renderChecklist();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. VIEW SWITCHING & UI CONTROLS BINDING
+    // =========================================================================
+    function updateMapDayTabStyles() {
+      document.querySelectorAll(".map-day-tab").forEach(tab => {
+        const isCurrent = tab.getAttribute("data-day") === activeMapDay;
+        tab.className = isCurrent
+          ? "map-day-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-harbor text-white shadow-xs whitespace-nowrap transition"
+          : "map-day-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-ice-100 whitespace-nowrap transition";
+      });
+    }
+
+    function updateDay5SplitButtonStyles() {
+      document.querySelectorAll(".day5-split-btn").forEach(btn => {
+        const isCurrent = btn.getAttribute("data-split") === activeDay5Split;
+        btn.className = isCurrent
+          ? "day5-split-btn active px-3 py-1 rounded-lg text-xs font-bold bg-harbor text-white transition"
+          : "day5-split-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-amber-100 transition";
+      });
+    }
+
+    function switchMainView(viewName) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".main-tab").forEach(btn => {
+        const isCurrent = btn.getAttribute("data-view") === viewName;
+        if (isCurrent) {
+          btn.classList.add("bg-harbor", "text-white", "font-bold", "shadow-sm");
+          btn.classList.remove("bg-white", "text-slate-700", "border", "border-slate-200");
+        } else {
+          btn.classList.remove("bg-harbor", "text-white", "font-bold", "shadow-sm");
+          btn.classList.add("bg-white", "text-slate-700", "border", "border-slate-200");
+        }
+      });
+
+      if (viewName === "map") {
+        setTimeout(() => {
+          if (mapInstance) mapInstance.invalidateSize();
+          renderDailyMapAndControls(true);
+        }, 60);
+      } else if (viewName === "itinerary") {
+        const activeOvBtn = document.querySelector(".ov-day-btn.active");
+        const dayVal = activeOvBtn ? activeOvBtn.getAttribute("data-day") : "all";
+        renderFullOverview(dayVal);
+      }
+    }
+
+    function bindAllEvents() {
+      // Main Navigation Tabs
+      document.querySelectorAll(".main-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchMainView(btn.getAttribute("data-view"));
+        });
+      });
+
+      // Map Day 1-6 Tabs
+      document.querySelectorAll(".map-day-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          activeMapDay = tab.getAttribute("data-day");
+          updateMapDayTabStyles();
+          renderDailyMapAndControls(true);
+        });
+      });
+
+      // Day 5 Split Toggle (Patrick vs Emily)
+      document.querySelectorAll(".day5-split-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeDay5Split = btn.getAttribute("data-split");
+          updateDay5SplitButtonStyles();
+          renderDailyMapAndControls(true);
+        });
+      });
+
+      // Global Route Presets
+      const recBtn = document.getElementById("presetRecommendedBtn");
+      if (recBtn) {
+        recBtn.addEventListener("click", () => {
+          const plan = getActivePlanObject();
+          plan.legs.forEach((leg, idx) => {
+            selectedLegModes[`${plan.planKey}_${idx}`] = leg.defaultMode;
+          });
+          renderDailyMapAndControls(false);
+        });
+      }
+
+      const taxiBtn = document.getElementById("presetTaxiBtn");
+      if (taxiBtn) {
+        taxiBtn.addEventListener("click", () => {
+          const plan = getActivePlanObject();
+          plan.legs.forEach((leg, idx) => {
+            const hasTaxi = leg.options.some(o => o.mode === "taxi");
+            selectedLegModes[`${plan.planKey}_${idx}`] = hasTaxi ? "taxi" : leg.defaultMode;
+          });
+          renderDailyMapAndControls(false);
+        });
+      }
+
+      // Fit Bounds Button
+      const fitBtn = document.getElementById("fitBoundsBtn");
+      if (fitBtn) {
+        fitBtn.addEventListener("click", () => renderDailyMapAndControls(true));
+      }
+
+      // Map Source Switcher (CartoDB -> GSI Japan -> Esri -> Schematic)
+      const srcBtn = document.getElementById("toggleMapSourceBtn");
+      if (srcBtn) {
+        srcBtn.addEventListener("click", () => {
+          const overlay = document.getElementById("schematicMapOverlay");
+          const labelEl = document.getElementById("mapSourceLabel");
+          if (overlay && !overlay.classList.contains("hidden")) {
+            overlay.classList.add("hidden");
+            currentTileProviderIndex = 0;
+            applyKeylessTileLayer(0);
+          } else if (currentTileProviderIndex < keylessTileProviders.length - 1) {
+            currentTileProviderIndex++;
+            applyKeylessTileLayer(currentTileProviderIndex);
+          } else {
+            if (overlay) overlay.classList.remove("hidden");
+            if (labelEl) labelEl.textContent = "離線幾何路線圖";
+          }
+        });
+      }
+
+      const retryBtn = document.getElementById("retryOnlineTilesBtn");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () => {
+          document.getElementById("schematicMapOverlay").classList.add("hidden");
+          currentTileProviderIndex = 0;
+          applyKeylessTileLayer(0);
+        });
+      }
+
+      // Overview Day Filter & Transit Toggle
+      document.querySelectorAll(".ov-day-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".ov-day-btn").forEach(b => {
+            b.className = "ov-day-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700";
+          });
+          btn.className = "ov-day-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-harbor text-white";
+          renderFullOverview(btn.getAttribute("data-day"));
+        });
+      });
+
+      const transitToggleBtn = document.getElementById("toggleTransitDetailsBtn");
+      if (transitToggleBtn) {
+        transitToggleBtn.addEventListener("click", () => {
+          showTransitDetailsInOverview = !showTransitDetailsInOverview;
+          const lbl = document.getElementById("transitToggleLabel");
+          if (lbl) lbl.textContent = showTransitDetailsInOverview ? "隱藏詳細交通移動與防踩雷" : "顯示詳細交通移動與防踩雷";
+          const activeOvBtn = document.querySelector(".ov-day-btn.active");
+          renderFullOverview(activeOvBtn ? activeOvBtn.getAttribute("data-day") : "all");
+        });
+      }
+
+      // Food Category Tabs
+      document.querySelectorAll(".food-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".food-tab").forEach(t => {
+            t.className = "food-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-lantern-600 whitespace-nowrap transition";
+          });
+          tab.className = "food-tab active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-lantern-600 text-white shadow-sm whitespace-nowrap transition";
+          renderFoodGrid(tab.getAttribute("data-cat"));
+        });
+      });
+
+      // Reset Checklist Button
+      const resetCbBtn = document.getElementById("resetChecklistBtn");
+      if (resetCbBtn) {
+        resetCbBtn.addEventListener("click", () => {
+          saveChecklistState({});
+          renderChecklist();
+        });
+      }
+    }
+
+    // =========================================================================
+    // 7. SAFE APPLICATION BOOTSTRAP
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        initLeafletMap();
+        bindAllEvents();
+        renderDailyMapAndControls(true);
+        renderFullOverview("all");
+        renderFoodGrid("all");
+        renderChecklist();
+      } catch (err) {
+        console.error("App initialization error:", err);
+      }
+    });
+  </script>
+</body>
+</html>
